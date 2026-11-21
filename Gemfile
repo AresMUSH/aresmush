@@ -2,11 +2,11 @@ source 'http://rubygems.org'
 
 gem 'rake', '~> 12.3'
 gem 'rspec', '~> 3.12'
-gem 'json', '~> 2.3.1'
+gem 'json', '~> 2.9.1'
 gem 'logger', "~>1.6.4"
 
 # Misc formatting utils, mattr_accessor, date utils, etc.
-gem "activesupport", "~>8.0.4.1"
+gem "activesupport", "~>8.0.5.2"
 
 # Ansi codes
 gem 'ansi', '~> 1.5'
@@ -15,7 +15,7 @@ gem 'ansi', '~> 1.5'
 gem 'ohm', '~> 3.1.1'
 
 # engine webserver
-gem 'rack', '~> 3.2.6'
+gem 'rack', '~> 3.2.8'
 gem 'rackup', '~> 2.3.1'
 gem 'sinatra', '>= 4.2.1'
 gem 'sinatra-cross_origin', '~>0.4.0'
@@ -35,13 +35,13 @@ gem 'em-websocket', '~> 0.5'
 gem 'i18n', '~>  1.14'
 
 # list of timezone names
-gem 'timezone', '~> 1.2.10'
+gem 'timezone', '~> 1.3.32'
 
 # library for parsing expressions in math command
 gem 'dentaku', '~>3.1'
 
 # Markdown parsing
-gem 'redcarpet', '~> 3.5.1'
+gem 'redcarpet', '~> 3.6.1'
 gem 'htmlentities', '~>4.3.4'
 
 # Backups
