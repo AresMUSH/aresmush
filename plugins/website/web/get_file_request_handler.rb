@@ -16,7 +16,7 @@ module AresMUSH
         
         path = File.join(folder, name)
         
-        if (!File.exist?( Website.build_uploads_path(path)))
+        if (!File.exist?( Website.build_uploads_path(folder, name)))
           return { error: t('webportal.not_found') }
         end
         
