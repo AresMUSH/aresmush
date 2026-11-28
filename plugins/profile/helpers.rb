@@ -35,7 +35,7 @@ module AresMUSH
     end
     
     def self.character_page_folder(char)
-      Website::FilenameSanitizer.sanitize(char.name.downcase)
+      Website.sanitize_filename(char.name)
     end
     
     # ALL files associated with a character
@@ -56,8 +56,8 @@ module AresMUSH
     
     # Moves character files, but you still have to manually update any links to them.
     def self.move_character_files(model, new_name)
-      old_folder = File.join(AresMUSH.website_uploads_path, Profile.character_page_folder(model))
-      new_folder = File.join(AresMUSH.website_uploads_path, Website::FilenameSanitizer.sanitize(new_name.downcase))
+      old_folder = Website.build_uploads_path(Profile.character_page_folder(model))
+      new_folder = Website.build_uploads_path(Website.sanitize_filename(new_name))
       FileUtils.mv(old_folder, new_folder)
     end
     

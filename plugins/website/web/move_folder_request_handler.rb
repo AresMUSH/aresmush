@@ -6,8 +6,8 @@ module AresMUSH
     class MoveFolderRequestHandler
       def handle(request)
         enactor = request.enactor
-        folder = request.args['folder']
-        new_folder = (request.args['new_folder'] || "").downcase
+        folder = Website.sanitize_filename(request.args['folder'] || "")
+        new_folder = Website.sanitize_filename(request.args['new_folder'] || "")
         files = request.args['files'] || []
 
         error = Website.check_login(request)
@@ -22,15 +22,9 @@ module AresMUSH
         if (!Website.can_edit_wiki_file?(enactor, new_folder))
           return { error: t('webportal.no_folder_permissions') }
         end
-                
-        if (new_folder.include?("/"))
-          return { error: t('webportal.subfolders_not_allowed') }
-        end
-        
-        new_folder = AresMUSH::Website::FilenameSanitizer.sanitize new_folder
-        
-        folder_path = File.join(AresMUSH.website_uploads_path, folder)
-        new_folder_path = File.join(AresMUSH.website_uploads_path, new_folder)
+
+        folder_path = Website.build_uploads_path(folder)
+        new_folder_path = Website.build_uploads_path(new_folder)
         
         if (!File.exist?(folder_path))
           return { error: t('webportal.not_found') }

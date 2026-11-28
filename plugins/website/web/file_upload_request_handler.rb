@@ -4,10 +4,10 @@ module AresMUSH
     class FileUploadRequestHandler
       def handle(request)
         enactor = request.enactor
-        name = (request.args['name'] || "").downcase
+        name = Website.sanitize_filename(request.args['name'])
+        folder = Website.sanitize_filename(request.args['folder'])
         description = request.args['description']
         allow_overwrite = (request.args['allow_overwrite'] || "").to_bool
-        folder = (request.args['folder'] || "").downcase
         size_kb = (request.args['size_kb'] || "").to_i
         data = request.args['data']
         
@@ -50,9 +50,7 @@ module AresMUSH
           return { error: t('webportal.max_upload_kb', :kb => max_upload_kb) }
         end
         
-        name = FilenameSanitizer.sanitize name
-        folder = FilenameSanitizer.sanitize folder
-        folder_path = File.join(AresMUSH.website_uploads_path, folder)
+        folder_path = Website.build_uploads_path(folder)
         
         if (!Dir.exist?(folder_path))
           Dir.mkdir(folder_path)

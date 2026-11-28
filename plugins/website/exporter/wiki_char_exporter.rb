@@ -59,7 +59,7 @@ module AresMUSH
       end
       
       def scene_filename(scene)
-        filename = FilenameSanitizer.sanitize(scene.title || "Scene #{scene.id}")
+        filename = Website.sanitize_filename(scene.title || "Scene #{scene.id}")
         clean_date = "#{scene.icdate}".gsub("/", "-")
         "#{clean_date} #{filename}.txt"
       end
