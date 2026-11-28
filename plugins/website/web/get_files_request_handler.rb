@@ -3,12 +3,16 @@ module AresMUSH
     class GetFilesRequestHandler
       def handle(request)
         enactor = request.enactor
-        folder = request.args['folder']
+        folder = Website.sanitize_filename(request.args['folder'])
         
         error = Website.check_login(request, true)
         return error if error
         
-        folder_path = File.join(AresMUSH.website_uploads_path, folder)
+        if (folder.blank?)
+          return { error: t('webportal.missing_required_fields', :fields => "name, folder") }
+        end
+        
+        folder_path = Website.build_uploads_path(folder)
         files = Dir[File.join(folder_path, "**")]
                 
         {

@@ -62,7 +62,7 @@ module AresMUSH
       end
       
       def self.scene_page_name(scene)
-        filename = FilenameSanitizer.sanitize(scene.title)
+        filename = Website.sanitize_filename(scene.title)
         clean_date = "#{scene.icdate}".gsub("/", "-")
         "#{clean_date}-#{filename}.html"
       end
@@ -119,7 +119,7 @@ module AresMUSH
 
         index = {}
         Room.all.to_a.sort_by { |r| r.name_and_area }.each do |r|
-          page_name = "#{FilenameSanitizer.sanitize(r.name_and_area)}.html"
+          page_name = "#{Website.sanitize_filename(r.name_and_area)}.html"
           index[page_name] = r.name_and_area
             
           renderer = WikiExportLocationTemplate.new(r)
@@ -146,7 +146,7 @@ module AresMUSH
 
         index = {}
         WikiPage.all.to_a.sort_by { |p| p.heading }.each do |p|
-          page_name = "#{FilenameSanitizer.sanitize(p.name)}.html"
+          page_name = "#{Website.sanitize_filename(p.name)}.html"
           index[page_name] = p.heading
           
           #Global.logger.debug "Parsing wiki #{p.heading}"
@@ -220,7 +220,7 @@ module AresMUSH
       
       def self.format_wiki_template(text, title)
         text = (text || "").gsub("src=\"/", "src=\"")
-        text = text.gsub(/href\=\"\/wiki\/([^\"]+)\/?/) { "href=\"#{FilenameSanitizer.sanitize($1)}.html" }
+        text = text.gsub(/href\=\"\/wiki\/([^\"]+)\/?/) { "href=\"#{Website.sanitize_filename($1)}.html" }
         text = AnsiFormatter.strip_ansi(text)
 
         renderer = WikiExportDefaultTemplate.new(text, title)

@@ -6,17 +6,21 @@ module AresMUSH
     class FileUpdateRequestHandler
       def handle(request)
         enactor = request.enactor
-        name = request.args['name']
-        folder = request.args['folder']
+        name = Website.sanitize_filename(request.args['name'])
+        folder = Website.sanitize_filename(request.args['folder'])
         new_description = Website.format_input_for_mush(request.args['new_description'])
-        new_name = (request.args['new_name'] || "").downcase
-        new_folder = (request.args['new_folder'] || "").downcase
+        new_name = Website.sanitize_filename(request.args['new_name'])
+        new_folder = Website.sanitize_filename(request.args['new_folder'])
 
         error = Website.check_login(request)
         return error if error
         
         request.log_request
         
+        if (name.blank? || folder.blank? || new_name.blank? || new_folder.blank?)
+          return { error: t('webportal.missing_required_fields', :fields => "name and folder") }
+        end
+                
         if (!Website.can_edit_wiki_file?(enactor, folder))
           return { error: t('webportal.no_folder_permissions') }
         end
@@ -28,13 +32,9 @@ module AresMUSH
         if (new_folder.include?("/"))
           return { error: t('webportal.subfolders_not_allowed') }
         end
-        
-        
-        new_name = AresMUSH::Website::FilenameSanitizer.sanitize new_name
-        new_folder = AresMUSH::Website::FilenameSanitizer.sanitize new_folder
-        
-        path = File.join(AresMUSH.website_uploads_path, folder, name)
-        new_folder_path = File.join(AresMUSH.website_uploads_path, new_folder)
+                
+        path = Website.build_uploads_path(folder, name)
+        new_folder_path = Website.build_uploads_path(new_folder)
         new_path = File.join(new_folder_path, new_name)
         
         if (!File.exist?(path))

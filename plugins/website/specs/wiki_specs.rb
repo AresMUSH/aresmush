@@ -114,6 +114,29 @@ module AresMUSH
         end
         
       end
+      
+      describe :build_uploads_path do 
+        it "should sanitize folder names" do
+          expected_result = File.join(AresMUSH.website_uploads_path, "anyfolder____test")
+          expect(Website.build_uploads_path("anyfolder/   test")).to eq expected_result
+        end
+        
+        it "should sanitize file names" do
+          expected_result = File.join(AresMUSH.website_uploads_path, "anyfolder/anyfile___test")
+          expect(Website.build_uploads_path("anyfolder", "anyfile / test")).to eq expected_result
+        end
+        
+        it "should not allow escaping the upload dir with a folder name" do
+          expected_result = File.join(AresMUSH.website_uploads_path, "anyfolder_.._.._oops")
+          expect(Website.build_uploads_path("anyfolder/../../oops")). to eq expected_result
+        end
+        
+        it "should not allow escaping the upload dir with a file name" do
+          expected_result = File.join(AresMUSH.website_uploads_path, "anyfolder", ".._.._oops")
+          expect(Website.build_uploads_path("anyfolder", "../../oops")). to eq expected_result
+        end
+        
+      end
     end
   end
 end

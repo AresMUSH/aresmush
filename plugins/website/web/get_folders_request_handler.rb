@@ -3,7 +3,6 @@ module AresMUSH
     class GetFoldersRequestHandler
       def handle(request)
         enactor = request.enactor
-        folder = request.args['folder']
         
         error = Website.check_login(request, true)
         return error if error

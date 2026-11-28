@@ -26,7 +26,7 @@ module AresMUSH
       end
       
       def related_scene_filename(related)
-        filename = FilenameSanitizer.sanitize(related.title)
+        filename = Website.sanitize_filename(related.title)
         clean_date = "#{related.icdate}".gsub("/", "-")
         "#{clean_date}-#{filename}.html"
       end
