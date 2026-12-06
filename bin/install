@@ -149,6 +149,18 @@ npm install -g ember-cli
 
 # #########################################################################################
 
+echo -e "${ARES_INSTALL_TEXT} Setup firewall for game port"
+
+sudo ufw allow "Nginx HTTP"
+sudo ufw allow "Nginx HTTPS"
+sudo ufw allow "Nginx Full"
+sudo ufw allow 4200:4203/tcp
+
+echo -e "${ARES_INSTALL_TEXT} NOTE!!! If you are using custom ports, be sure to add them to the firewall."
+
+
+# #########################################################################################
+
 echo -e "${ARES_INSTALL_TEXT} Starting the game."
 
 cd "${HOME_DIR}/aresmush"

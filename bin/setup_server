@@ -168,6 +168,15 @@ sudo ln -s /snap/bin/certbot /usr/bin/certbot
 
 # #########################################################################################
 
+echo -e "${ARES_INSTALL_TEXT} Setup firewall"
+
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+sudo ufw allow OpenSSH
+sudo ufw --force enable
+
+# #########################################################################################
+
 echo -e "${ARES_INSTALL_TEXT} User ${ARES_USERNAME} created with password $PASSWD  You will need it in a minute.  Please refer back to the installation instructions for the next steps."
 
 echo -e "${ARES_INSTALL_TEXT} Done!"
