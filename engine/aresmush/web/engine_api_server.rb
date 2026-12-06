@@ -38,21 +38,16 @@ module AresMUSH
     end    
     
     before do
-       response.headers['Access-Control-Allow-Origin'] = '*'
+       add_cors_headers
      end
   
      # routes...
      options "*" do
        
-       website_url = "#{Global.read_config("server", "hostname")}:#{Global.read_config("server", "web_portal_port")}"
        response.headers["Allow"] = "GET, POST, OPTIONS"
        response.headers["Access-Control-Allow-Headers"] = "Authorization, Content-Type, Accept, X-User-Email, X-Auth-Token"
-       response.headers["Access-Control-Allow-Origin"] = website_url
-       
-       if (request.env['HTTP_ORIGIN'] == "http://#{website_url}" ||
-           request.env['HTTP_ORIGIN'] == "https://#{website_url}")
-           response.headers["Access-Control-Allow-Origin"] =  request.env['HTTP_ORIGIN']
-         end
+       add_cors_headers
+
            
        200
      end
@@ -77,11 +72,19 @@ module AresMUSH
        handle_webhook
      end
      
+     def add_cors_headers
+       website_url = Game.web_portal_url
+       response.headers["Access-Control-Allow-Origin"] = website_url
+       
+       if (request.env['HTTP_ORIGIN'] == website_url ||
+           request.env['HTTP_ORIGIN'] == "http:/localhost:4200")
+           response.headers["Access-Control-Allow-Origin"] =  request.env['HTTP_ORIGIN']
+         end
+     end
 
      def handle_request
        AresMUSH.with_error_handling(nil, "Web Request") do
          max_body_size_bytes = (Global.read_config("website", "max_body_size_kb") || 500) * 1024
-         puts request.content_length
          if request.content_length && request.content_length.to_i > max_body_size_bytes
            halt 413, { error: 'Payload too large' }.to_json
          end
