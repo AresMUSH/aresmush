@@ -80,7 +80,14 @@ module AresMUSH
 
      def handle_request
        AresMUSH.with_error_handling(nil, "Web Request") do
-         web_request = WebRequest.new(JSON.parse(request.body.read))
+         max_body_size_bytes = (Global.read_config("website", "max_body_size_kb") || 500) * 1024
+         puts request.content_length
+         if request.content_length && request.content_length.to_i > max_body_size_bytes
+           halt 413, { error: 'Payload too large' }.to_json
+         end
+             
+         body = request.body.read(max_body_size_bytes + 1)
+         web_request = WebRequest.new(JSON.parse(body))
          web_request.ip_addr = request.ip
          web_request.hostname = Client.lookup_hostname(request.ip)
          if (!web_request.check_api_key)

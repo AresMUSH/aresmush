@@ -20,7 +20,7 @@ module AresMUSH
     
     def enactor
       id = @auth['id']
-      id ? Character.find_one_by_name(id) : nil
+      id ? Character[id] : nil
     end
     
     def log_request
