@@ -336,9 +336,7 @@ module AresMUSH
     end
       
     def self.generate_random_password
-      charset = [('a'..'z'), ('A'..'Z'), ('0'..'9')].map(&:to_a).flatten
-      password = (0...15).map{ charset.to_a[rand(charset.size)] }.join
-      password
+      SecureRandom. alphanumeric(15)
     end
     
     
