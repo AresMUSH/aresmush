@@ -81,16 +81,31 @@ module AresMUSH
            response.headers["Access-Control-Allow-Origin"] =  request.env['HTTP_ORIGIN']
          end
      end
+     
+     def json_body_from_request
+       unless request.media_type == 'application/json'
+         halt 415, { error: 'Content-Type must be application/json' }.to_json
+       end
+       
+       max_body_size_bytes = (Global.read_config("website", "max_body_size_kb") || 500) * 1024
+       if request.content_length && request.content_length.to_i > max_body_size_bytes
+         halt 413, { error: 'Payload too large' }.to_json
+       end
+       
+       body = request.body.read(max_body_size_bytes + 1) || ""
+       
+       begin
+         JSON.parse(body)
+       rescue JSON::ParserError
+         halt 400, { error: 'Invalid JSON' }.to_json
+       end
+     end
 
      def handle_request
        AresMUSH.with_error_handling(nil, "Web Request") do
-         max_body_size_bytes = (Global.read_config("website", "max_body_size_kb") || 500) * 1024
-         if request.content_length && request.content_length.to_i > max_body_size_bytes
-           halt 413, { error: 'Payload too large' }.to_json
-         end
              
-         body = request.body.read(max_body_size_bytes + 1)
-         web_request = WebRequest.new(JSON.parse(body))
+         json_body = json_body_from_request
+         web_request = WebRequest.new(json_body)
          web_request.ip_addr = request.ip
          web_request.hostname = Client.lookup_hostname(request.ip)
          if (!web_request.check_api_key)
@@ -105,9 +120,11 @@ module AresMUSH
      
      def handle_webhook
        AresMUSH.with_error_handling(nil, "Web Request") do
+         json_body = json_body_from_request
+
          request_params = {
            "cmd" => 'webhook',
-           "args" => JSON.parse(request.body.read)
+           "args" => json_body
          }
          web_request = WebRequest.new(request_params)
          web_request.ip_addr = request.ip
