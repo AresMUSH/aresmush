@@ -11,6 +11,7 @@ module AresMUSH
         config = DatabaseMigrator.read_config_file("website.yml")
         config['allow_html_in_markdown'] = false
         config['max_body_size_kb'] = 500
+        config['permitted_hosts'] = []
         DatabaseMigrator.write_config_file("website.yml", config)
       end
     end

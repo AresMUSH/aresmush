@@ -1,8 +1,6 @@
 module AresMUSH
 
   class EngineApiLoader
-    
-    # Start he reactor
     def run(opts = {})
 
       # define some defaults for our app
@@ -34,6 +32,8 @@ module AresMUSH
     configure do
       set :threaded, false
       enable :cross_origin
+      # Removing host_authorization will cause sinatra to block all hosts.
+      # Real host name is not available here but may be set leter.
       set :host_authorization, { message: "Unrecognized server host." }
     end    
     
@@ -135,6 +135,20 @@ module AresMUSH
        return { error: "Sorry, something went wrong with the webhook request." }.to_json
      end
     
-    
+     def self.set_permitted_hosts(hosts)
+       return if !hosts       
+       if hosts.class == Array
+         return if hosts.empty?
+       else
+         return if hosts.blank?
+         hosts = [ hosts ]
+       end
+       
+       Global.logger.debug "Set permitted hosts to #{hosts}"
+       set :host_authorization, {
+         permitted_hosts: hosts,
+         message: "Unrecognized server host."
+       }
+     end
   end
 end

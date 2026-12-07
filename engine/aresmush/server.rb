@@ -41,6 +41,12 @@ module AresMUSH
         
         engine_api_port = Global.read_config("server", "engine_api_port")
         web = EngineApiLoader.new
+        
+        permitted_hosts = Global.read_config("website", "permitted_hosts")
+        if (permitted_hosts)
+          EngineApiServer.set_permitted_hosts(permitted_hosts)
+        end
+        
         web.run(port: engine_api_port)
         
         websocket_port = Global.read_config("server", "websocket_port")
