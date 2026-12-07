@@ -220,13 +220,11 @@ module AresMUSH
       before do
         @dns_stub = double("DNS stub")
         allow(@dns_stub).to receive(:timeouts=)
-        allow(@dns_stub).to receive(:attempts=)
         @ip = "123.45.678.9"
       end
       
       it "should call resolv with a single 1-sec timeout" do
         expect(@dns_stub).to receive(:timeouts=).with(1)
-        expect(@dns_stub).to receive(:attempts=).with(1)
         expect(@dns_stub).to receive(:getname).with(@ip) { "example.com" }
         expect(Resolv::DNS).to receive(:open).and_yield(@dns_stub)
         expect(@client_monitor.lookup_hostname(@ip)).to eq "example.com"

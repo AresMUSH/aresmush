@@ -53,4 +53,19 @@ class Hash
     return false if !key
     self[get_insensitive_key(key)]
   end
+  
+  # Takes a list of keys, like  hash.redact("password", "token")
+  # Only works on the top level keys
+  def self.redact(hash, *keys)
+    return nil if !hash
+    copy = hash.dup
+
+    keys.each do |key|
+      if copy.key?(key)
+        copy[key] = "REDACTED"
+      end
+    end
+
+    copy
+  end
 end

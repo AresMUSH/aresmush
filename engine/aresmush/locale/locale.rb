@@ -46,7 +46,8 @@ module AresMUSH
       rescue I18n::InvalidLocaleData => ex
         I18n.load_path.delete ex.filename
         Global.logger.error "Error in translations file! #{ex}"
-        "%xh%xrOops!  Something's wrong with one of the language files.  Please inform the admins: #{ex.filename}.%xn"
+        path = Pathname.new(ex.filename).relative_path_from(AresMUSH.plugin_path)
+        "%xh%xrOops!  Something's wrong with one of the language files.  Please inform the admins: #{path}.%xn"
       end
     end
     

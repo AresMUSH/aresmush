@@ -7,10 +7,11 @@ module AresMUSH
       end
       
       def migrate
-        Global.logger.debug "Update engine keys."
-        if (!Game.master.player_api_keys)
-          Game.master.update(player_api_keys: {})
-        end
+        # DEPRECATED
+        #Global.logger.debug "Update engine keys."
+        #if (!Game.master.player_api_keys)
+        #  Game.master.update(player_api_keys: {})
+        #end
         
         Global.logger.debug "Adding private roll shortcut."
         config = DatabaseMigrator.read_config_file("fs3skills_misc.yml")

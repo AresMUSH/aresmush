@@ -9,10 +9,12 @@ module AresMUSH
     attribute :api_game_id
     attribute :api_key
     
-    attribute :player_api_keys, :type => DataType::Hash, :default => {}
     attribute :applied_migrations, :type => DataType::Array, :default => []
     
     attribute :banned_sites, :type => DataType::Hash, :default => {}
+
+    # Deprecated
+    attribute :player_api_keys
     
     # There's only one game document and this is it!
     def self.master

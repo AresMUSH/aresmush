@@ -114,7 +114,6 @@ module AresMUSH
         hostname = ""
         Resolv::DNS.open do |dns|
           dns.timeouts = 1
-          dns.attempts = 1
           host = dns.getname(ip)
           hostname = "#{host}"
           add_to_hostname_cache(ip, hostname)          

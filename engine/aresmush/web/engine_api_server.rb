@@ -106,12 +106,11 @@ module AresMUSH
              
          json_body = json_body_from_request
          web_request = WebRequest.new(json_body)
-         web_request.ip_addr = request.ip
-         web_request.hostname = Client.lookup_hostname(request.ip)
          if (!web_request.check_api_key)
            return { error: t('webportal.invalid_api_key') }.to_json
-         end
-        
+         end        
+         web_request.ip_addr = request.ip
+         web_request.hostname = Client.lookup_hostname(request.ip)
          response = Global.dispatcher.on_web_request(web_request)
          return response.to_json
        end
