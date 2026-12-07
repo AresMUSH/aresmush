@@ -108,6 +108,9 @@ module AresMUSH
       describe :clear_chars_from_room do
         before do
           @target = double
+          @game = double
+          
+          allow(Game).to receive(:master) { @game }
           
           # Stub out welcome room
           @welcome_room = double

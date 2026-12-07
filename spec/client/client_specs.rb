@@ -11,10 +11,11 @@ module AresMUSH
       @char = double
       @connection = double
       allow(@connection).to receive(:ip_addr) { "1.2.3.4" }
-      allow(Resolv::DNS).to receive(:open) { "fake host" }
-      @client = Client.new(1, @connection)
       stub_translate_for_testing
       stub_global_objects
+      allow(@client_monitor).to receive(:lookup_hostname).with("1.2.3.4") { "fake host" }
+
+      @client = Client.new(1, @connection)
     end
 
     describe :ping do

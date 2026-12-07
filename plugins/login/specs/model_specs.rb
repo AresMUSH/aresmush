@@ -57,7 +57,7 @@ module AresMUSH
       end
       
       it "should fail if the password has an equal sign" do
-        expect(Character.check_password("bar=foo")).to eq "validation.password_cant_have_equals"
+        expect(Character.check_password("bar=foobar")).to eq "validation.password_cant_have_equals"
       end
 
       it "should return true if everything's ok" do

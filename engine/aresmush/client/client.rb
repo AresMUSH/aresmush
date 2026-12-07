@@ -146,15 +146,7 @@ module AresMUSH
     end
     
     def self.lookup_hostname(ip)
-      begin
-        Resolv::DNS.open do |dns|
-          dns.timeouts = 1
-          host = dns.getname ip
-          return host.to_s
-        end
-      rescue
-        return ""
-      end
+      Global.client_monitor.lookup_hostname(ip)
     end
     
     # Checks to see if either the IP or hostname is a match with the specified string.
