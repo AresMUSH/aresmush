@@ -42,7 +42,7 @@ module AresMUSH
       if !request.enactor.is_valid_api_token?(token)
         return { error: t('webportal.session_expired') } 
       end
-      if !Website.check_api_key(request.enactor, request.api_key)
+      if !Website.check_api_key(request.api_key)
         return { error: t('webportal.invalid_api_key') } 
       end
       return nil
