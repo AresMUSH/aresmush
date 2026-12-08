@@ -173,7 +173,9 @@ module AresMUSH
     
     def get_ip
       begin
-        return self.websocket.get_peername[2,6].unpack('nC4')[1..4].join('.')
+        port, ip = Socket.unpack_sockaddr_in(websocket.get_peername)
+        Global.logger.debug ip
+        return ip
       rescue
         return ""
       end

@@ -47,7 +47,7 @@ module AresMUSH
           EngineApiServer.set_permitted_hosts(permitted_hosts)
         end
         
-        web.run(port: engine_api_port)
+        web.run(port: engine_api_port, host: host)
         
         websocket_port = Global.read_config("server", "websocket_port")
         use_https = Global.read_config("server", "use_https")
