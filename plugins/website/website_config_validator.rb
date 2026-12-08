@@ -23,12 +23,6 @@ module AresMUSH
         @validator.require_list("public_wiki_folders")
         @validator.require_text('default_public_folder')
         
-        recaptcha = AresMUSH::Website::RecaptchaHelper.new
-        turnstile = AresMUSH::Website::TurnstileHelper.new
-        if (recaptcha.is_enabled? && turnstile.is_enabled?)
-          @validator.add_error "website: Both recaptcha and turnstile are enabled. Please pick one."
-        end
-        
         begin
           gallery_group = Global.read_config('website', 'character_gallery_group')
           group = Demographics.get_group(gallery_group)

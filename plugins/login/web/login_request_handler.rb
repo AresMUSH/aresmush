@@ -2,13 +2,20 @@ module AresMUSH
   module Login
     class LoginRequestHandler
       def handle(request)
+        turnstile = AresMUSH::Website::TurnstileHelper.new
+
         enactor = request.enactor
         name = request.args['name']
         pw = request.args['password']
+        turnstile_response = request.args['turnstile']
         char = Character.find_one_by_name(name)
 
         error = Website.check_login(request, true)
         return error if error
+        
+        if (turnstile.is_enabled? && !turnstile.verify(turnstile_response))
+          return { error: t('login.captcha_failed') }
+        end
         
         if (!char)
           return { error: t('login.invalid_name_or_password') }

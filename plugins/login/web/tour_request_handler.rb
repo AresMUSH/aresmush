@@ -2,10 +2,17 @@ module AresMUSH
   module Login
     class TourRequestHandler
       def handle(request)
+        turnstile = AresMUSH::Website::TurnstileHelper.new
+
         enactor = request.enactor
+        turnstile_response = request.args['turnstile']
 
         error = Website.check_login(request, true)
         return error if error
+        
+        if (turnstile.is_enabled? && !turnstile.verify(turnstile_response))
+          return { error: t('login.captcha_failed') }
+        end
         
         if (request.enactor)
           return { message: 'login.already_logged_in' }
