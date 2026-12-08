@@ -47,7 +47,7 @@ module AresMUSH
       if (File.exist?(File.join(AresMUSH.game_path, "config", "secrets.yml")))
         db_password = nil
       else
-        db_password = ('a'..'z').to_a.shuffle[0,30].join
+        db_password = SecureRandom.hex(24)
         secrets_data =
         {
           "engine_api_key" => engine_api_key,
