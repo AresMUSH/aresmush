@@ -30,7 +30,11 @@ module AresMUSH
     
     def load_plugin(name)
       Global.logger.info "Loading #{name}"
-
+      
+      if (!all_plugin_folders.include?(name))
+        raise SystemNotFoundException.new("Can't find a module for #{name}.")
+      end
+    
       plugin_path = File.join(AresMUSH.plugin_path, name)
       plugin_file = File.join(plugin_path, "#{name}.rb")
       if (File.exist?(plugin_file))
