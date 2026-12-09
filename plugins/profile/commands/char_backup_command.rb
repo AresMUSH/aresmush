@@ -10,10 +10,15 @@ module AresMUSH
         self.target = !cmd.args ? enactor.name : titlecase_arg(cmd.args)
         self.game_export = cmd.switch_is?("game")
       end
-      
+            
       def handle
         ClassTargetFinder.with_a_character(self.target, client, enactor) do |model|
           
+          if (!Profile.can_manage_char_profile?(enactor, model))
+            client.emit_failure t('dispatcher.not_allowed')
+            return
+          end
+                  
           if (self.game_export)
             self.export_game(model)
           else

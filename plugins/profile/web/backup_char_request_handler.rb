@@ -15,9 +15,7 @@ module AresMUSH
         end
 
         Global.logger.info "#{enactor.name} creating backup for #{char.name}."
-        
-        manager = Profile.can_manage_profiles?(enactor)
-        
+                
         if (!Profile.can_manage_char_profile?(enactor, char))
           return { error: t('dispatcher.not_allowed') }
         end
