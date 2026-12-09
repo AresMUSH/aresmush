@@ -172,7 +172,7 @@ module AresMUSH
         start_message = splits[0].to_i
         end_message = splits[1].to_i
       
-        if (start_message <= 0 || end_message <= 0 || start_message > end_message)
+        if (start_message <= 0 || end_message <= 0 || start_message > end_message || end_message - start_message > 20)
           return nil
         end
         (start_message..end_message).to_a.reverse

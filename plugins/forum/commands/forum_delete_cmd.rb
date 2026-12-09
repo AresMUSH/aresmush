@@ -25,7 +25,7 @@ module AresMUSH
           start_post = splits[0].to_i
           end_post = splits[1].to_i
           
-          if (start_post <= 0 || end_post <= 0 || start_post > end_post)
+          if (start_post <= 0 || end_post <= 0 || start_post > end_post || end_post - start_post > 20)
             client.emit_failure t('forum.invalid_post_number')
             return
           end
