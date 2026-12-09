@@ -25,7 +25,7 @@ module AresMUSH
                 
         from_page = self.start_page.to_i - 1
         
-        if (from_page < 0)
+        if (from_page < 0 || from_page >= thread.sorted_messages.count)
           client.emit_failure t('page.invalid_report_range')
           return
         end

@@ -3,13 +3,17 @@ module AresMUSH
     class AppRejectRequestHandler
       def handle(request)
         enactor = request.enactor
-        char = Character.find_one_by_name request.args['id']
+        char = Character[request.args['id'] || ""]
         notes = request.args['notes']
         
         error = Website.check_login(request)
         return error if error
 
         request.log_request
+
+        if (!char)
+          return { error: t('webportal.not_found') }
+        end
 
         if (!Chargen.can_approve?(enactor))
           return { error: t('dispatcher.not_allowed') }

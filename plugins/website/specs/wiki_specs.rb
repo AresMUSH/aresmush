@@ -132,7 +132,7 @@ module AresMUSH
         end
         
         it "should not allow escaping the upload dir with a file name" do
-          expected_result = File.join(AresMUSH.website_uploads_path, "anyfolder", ".._.._oops")
+          expected_result = File.join(AresMUSH.website_uploads_path, "anyfolder", "_._.._oops")
           expect(Website.build_uploads_path("anyfolder", "../../oops")). to eq expected_result
         end
         

@@ -47,7 +47,7 @@ module AresMUSH
     
     def self.with_an_event(num, client, enactor, &block)
       events = Event.sorted_events
-      if (num < 0 || num > events.count)
+      if (num < 1 || num > events.count)
         client.emit_failure t('events.invalid_event')
         return
       end

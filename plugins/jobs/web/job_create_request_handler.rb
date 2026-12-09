@@ -39,7 +39,7 @@ module AresMUSH
         
         result = Jobs.create_job(category, title, description, submitter, notify_author)
         if (result[:error])
-          return {error: job[:error] }
+          return {error: result[:error] }
         end
         job = result[:job]
         

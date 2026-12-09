@@ -139,8 +139,9 @@ module AresMUSH
     end
     
     describe :connection_closed do
-      it "should notify the client monitor that the connection closed" do
+      it "should notify the client monitor and dispatcher that the connection closed" do
         expect(@client_monitor).to receive(:connection_closed).with(@client)
+        expect(@dispatcher).to receive(:connection_closed).with(@client)
         @client.connection_closed
       end
     end 
