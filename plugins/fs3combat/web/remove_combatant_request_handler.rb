@@ -15,7 +15,7 @@ module AresMUSH
         end
 
         combatant = combat.find_combatant(name)
-        can_manage = FS3Combat.can_manage_combat?(enactor, combat) || (enactor.name == combatant.name)
+        can_manage = FS3Combat.can_manage_combat_from_web?(enactor, combat) || (enactor.name == combatant.name)
         
         if (!can_manage)
           return { error: t('dispatcher.not_allowed') }

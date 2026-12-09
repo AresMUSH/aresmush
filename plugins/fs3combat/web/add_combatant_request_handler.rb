@@ -19,6 +19,10 @@ module AresMUSH
           return { error: t('fs3combat.invalid_combat_number') }
         end
         
+        if (!FS3Combat.can_manage_combat_from_web?(enactor, combat))
+          return { error: t('dispatcher.not_allowed') }
+        end        
+        
         names.each do |name|
           if (name.blank?)
             next

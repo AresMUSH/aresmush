@@ -16,6 +16,10 @@ module AresMUSH
         if (combat.turn_in_progress)
           return { error: t('fs3combat.turn_in_progress') }
         end
+        
+        if (!FS3Combat.can_manage_combat_from_web?(enactor, combat))
+          return { error: t('dispatcher.not_allowed') }
+        end                
 
         combatants = request.args['combatants']
         combatants.each do |key, combatant_data|

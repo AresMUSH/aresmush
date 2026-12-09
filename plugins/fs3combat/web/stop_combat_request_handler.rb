@@ -15,7 +15,7 @@ module AresMUSH
           return { error: t('webportal.not_found') }
         end
 
-        if (!FS3Combat.can_manage_combat?(enactor, combat))
+        if (!FS3Combat.can_manage_combat_from_web?(enactor, combat))
           return { error: t('dispatcher.not_allowed') }
         end
 
