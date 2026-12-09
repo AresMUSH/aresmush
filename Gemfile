@@ -35,7 +35,7 @@ gem 'em-websocket', '~> 0.5'
 gem 'i18n', '~>  1.14'
 
 # list of timezone names
-gem 'timezone', '~> 1.2.10'
+gem 'timezone', '~> 1.3.32'
 
 # library for parsing expressions in math command
 gem 'dentaku', '~>3.1'
