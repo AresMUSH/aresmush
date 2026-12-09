@@ -10,8 +10,10 @@ module AresMUSH
         self.page = cmd.page
         if (self.name && self.name =~ /\d$/)
           matches = /(?<name>.+)(?<page>[\d]+)$/.match(self.name)
-          self.name = matches[:name]
-          self.page = matches[:page].to_i
+          if (matches)
+            self.name = matches[:name]
+            self.page = matches[:page].to_i
+          end
         end 
       end
       
