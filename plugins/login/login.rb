@@ -11,7 +11,6 @@ module AresMUSH
     end
     
     def self.init_plugin
-      Login.blacklist = nil
     end
     
     def self.get_cmd_handler(client, cmd, enactor)
@@ -133,8 +132,6 @@ module AresMUSH
         return CharConnectedEventHandler
       when "CharDisconnectedEvent"
         return CharDisconnectedEventHandler
-      when "GameStartedEvent"
-        return GameStartedEventHandler
       when "CronEvent"
         return CronEventHandler
       when "RoleChangedEvent"

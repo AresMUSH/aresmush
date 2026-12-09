@@ -64,18 +64,6 @@ Banning a site doesn't target a particular character, but a particular IP or hos
 
 Use the `ban` command to ban characters.
 
-### Blacklisting Proxy Sites
-
-_Developed with assistance from Ashen Shugar@RhostMUSH._
-
-If someone is using a proxy server, banning them can be like playing whack-a-mole as they keep switching IPs.  An extreme measure is to ban all known proxy sites.  This can make things more difficult for a troll, but at a risk of blocking users who are running a proxy server for legitimate reasons.  We recommend not enabling this feature unless you're having serious trouble with a proxy troll.
-
-To ban proxy sites, simply enable the option in the [Web Portal banned sites configuration](https://aresmush.com/tutorials/config/sites.html)
-
-Game admin and approved characters can connect from a proxy site, even if the proxy blacklist is enabled. If you need to ban someone who's admin/approved, be sure to unapprove or remove their admin privileges first.
-
-> **Note:** There are thousands of proxy IPs on the Internet, and the list is constantly changing.  Blocking them all is impossible, but blocking some can sometimes be better than nothing.
-
 ### Monitoring Trolls
 
 General commands appear in the [game log](https://aresmush.com/tutorials/code/logs.html), but private conversations (pages, poses, mail and channels) are not.  Players have tools to report page and channel harassment, as explained in the *Player Commands* section above.

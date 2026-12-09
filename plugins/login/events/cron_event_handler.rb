@@ -12,11 +12,7 @@ module AresMUSH
         if (Cron.is_cron_match?(Global.read_config("login", "activity_cron"), event.time))
           do_activity_cron
         end
-        
-        if (Cron.is_cron_match?(Global.read_config("login", "blacklist_cron"), event.time))
-          do_blacklist_cron
-        end
-        
+                
         if (Cron.is_cron_match?(Global.read_config("login", "notice_cleanup_cron"), event.time))
           do_notice_cleanup_cron
         end
@@ -53,15 +49,7 @@ module AresMUSH
         end
         
         game.update(login_activity: activity)
-      end
-      
-      def do_blacklist_cron
-        Global.logger.debug "Updating game blacklist."
-
-        Global.dispatcher.spawn("Updating rhost blacklist", nil) do
-          Login.update_blacklist
-        end
-      end
+      end      
       
       def do_notice_cleanup_cron
         Global.logger.debug "Cleaning up old notices"
