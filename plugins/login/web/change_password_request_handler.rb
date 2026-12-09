@@ -13,6 +13,7 @@ module AresMUSH
         Global.logger.info "#{enactor.name} changing password."
         
         if (!enactor.compare_password(pw))
+          enactor.update(login_failures: enactor.login_failures + 1)
           return { error: t('login.invalid_password') }
         end
         
