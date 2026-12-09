@@ -2,14 +2,18 @@ module AresMUSH
   module Website
     class SaveConfigRequestHandler
       def handle(request)
-        file = request.args['file']
-        config = request.args['config']
+        file = Website.sanitize_filename(request.args['file'])
+        config = request.args['config'] || {}
         enactor = request.enactor
         
         error = Website.check_login(request)
         return error if error
         
         Global.logger.info "#{enactor.name} updating config for #{file}."
+        
+        if (file.blank?)
+          return { error: t('webportal.missing_required_fields', :fields => "file") }
+        end
         
         if (!Manage.can_manage_game?(enactor))
           return { error: t('dispatcher.not_allowed') }

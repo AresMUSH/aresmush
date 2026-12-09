@@ -2,11 +2,15 @@ module AresMUSH
   module Website
     class GetConfigRequestHandler
       def handle(request)
-        file = request.args['file']
+        file = Website.sanitize_filename(request.args['file'])
         enactor = request.enactor
         
         error = Website.check_login(request)
         return error if error
+        
+        if (file.blank?)
+          return { error: t('webportal.missing_required_fields', :fields => "file") }
+        end
         
         if (!Manage.can_manage_game?(enactor))
           return { error: t('dispatcher.not_allowed') }
