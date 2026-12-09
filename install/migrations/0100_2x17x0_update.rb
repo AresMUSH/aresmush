@@ -1,7 +1,7 @@
 module AresMUSH  
 
   module Migrations
-    class Migration2x17x0Update
+    class Migration3x0x0Update
       def require_restart
         true
       end

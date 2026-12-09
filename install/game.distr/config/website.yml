@@ -240,3 +240,4 @@ website:
   public_wiki_folders:
   - misc
   default_public_folder: misc
+  permitted_hosts: []
