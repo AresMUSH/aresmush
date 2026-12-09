@@ -48,7 +48,7 @@ module AresMUSH
         Dir.mkdir(backup_dir)
       end
       
-      Zip::File.open(backup_path, 'w') do |zipfile|
+      Zip::File.open(backup_path, create: true) do |zipfile|
         Dir["#{AresMUSH.game_path}/**/**"].each do |file|
           zipfile.add(file.sub(AresMUSH.game_path+'/',''),file)
         end

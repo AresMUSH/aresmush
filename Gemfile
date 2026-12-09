@@ -15,7 +15,7 @@ gem 'ansi', '~> 1.5'
 gem 'ohm', '~> 3.1.1'
 
 # engine webserver
-gem 'rack', '~> 3.2.8'
+gem 'rack', '~> 3.2.9'
 gem 'rackup', '~> 2.3.1'
 gem 'sinatra', '>= 4.2.1'
 gem 'sinatra-cross_origin', '~>0.4.0'
@@ -46,7 +46,7 @@ gem 'htmlentities', '~>4.3.4'
 
 # Backups
 gem 'aws-sdk-s3', '~> 1.208'
-gem 'rubyzip',  '~> 1.3.0'
+gem 'rubyzip',  '~> 3.4.0'
 gem 'rexml', '~> 3.4.2'
 
 # Web diff parser
