@@ -18,6 +18,11 @@ module AresMUSH
         if !Login.can_manage_login?(enactor)
           return { error: t('dispatcher.not_allowed') }
         end
+        
+        if (char.is_master_admin?)
+          client.emit_failure t('login.cant_reset_master_admin_password')
+          return
+        end
 
         new_pw = Login.set_random_password(char)
         
