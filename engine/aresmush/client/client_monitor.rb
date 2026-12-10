@@ -1,7 +1,11 @@
 module AresMUSH
   class ClientMonitor
+    
+    attr_accessor :hostname_cache
+    
     def initialize(client_factory)
       @clients = []
+      @hostname_cache = {}
       @client_factory = client_factory
     end
 
@@ -20,7 +24,6 @@ module AresMUSH
         end
       end
     end
- 
     
     def notify_web_clients(type, msg, is_data, &trigger_block)
       Global.dispatcher.spawn("Notifying web clients", nil) do
@@ -100,6 +103,44 @@ module AresMUSH
         Global.dispatcher.queue_event CharDisconnectedEvent.new(client, client.char.id)
       end        
     end
+
+    def lookup_hostname(ip)
+      begin
+        cache = @hostname_cache[ip]
+        if (cache && (Time.now - cache["time"] < 60 * 60 * 12))
+          return cache["hostname"]
+        end
+
+        hostname = ""
+        Resolv::DNS.open do |dns|
+          dns.timeouts = 1
+          host = dns.getname(ip)
+          hostname = "#{host}"
+          add_to_hostname_cache(ip, hostname)          
+        end
+        return hostname
+      rescue Exception => e
+        Global.logger.debug "Couldn't get hostname for #{ip} #{e}"
+        add_to_hostname_cache(ip, "")
+        return ""
+      end
+    end
+    
+    def add_to_hostname_cache(ip, hostname)
+      entry = { "hostname" => hostname, "time" => Time.now }
+      
+      # Deleting and re-adding the key keeps the cache in time order, and allows us
+      # to do the 'shift' below instead of having to search the whole cache for the
+      # oldest key
+      @hostname_cache.delete ip
+      @hostname_cache[ip] = entry
+
+      if @hostname_cache.size > 50
+        @hostname_cache.shift 
+      end
+      entry
+    end
+    
     
   end
 end

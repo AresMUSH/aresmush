@@ -14,7 +14,7 @@ module AresMUSH
       end
       
       def check_can_manage
-        return t('dispatcher.not_allowed') if !Forum.can_manage_forum?(enactor)
+        return t('dispatcher.not_allowed') if !Jobs.can_manage_jobs?(enactor)
         return nil
       end
       

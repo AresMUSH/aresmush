@@ -12,7 +12,6 @@ module AresMUSH
       begin
         port, @ip_addr = Socket.unpack_sockaddr_in(get_peername)
       rescue Exception => e
-        Global.logger.warn "Could not decode IP address."
         @ip_addr = "0.0.0.0"
       end
       @connected_at = Time.now

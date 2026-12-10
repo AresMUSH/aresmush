@@ -71,6 +71,10 @@ module AresMUSH
       pc_name = request.args['pc_name'] || ""
       pc_skill = request.args['pc_skill'] || ""
       
+      if (roll_str.blank?)
+        return { error: t('fs3skills.unknown_roll_params') }
+      end
+      
       # ------------------
       # VS ROLL
       # ------------------

@@ -7,14 +7,6 @@ login:
   allow_game_tour: true
   allow_web_registration: true
   allow_web_tour: true
-  blacklist_cron:
-    day:
-    - 1
-    - 15
-    hour:
-    - 3
-    minute:
-    - 0
   boot_timeout_seconds: 300
   disable_nonadmin_logins: false
   login_not_allowed_message: ''

@@ -11,10 +11,11 @@ module AresMUSH
       @char = double
       @connection = double
       allow(@connection).to receive(:ip_addr) { "1.2.3.4" }
-      allow(Resolv::DNS).to receive(:open) { "fake host" }
-      @client = Client.new(1, @connection)
       stub_translate_for_testing
       stub_global_objects
+      allow(@client_monitor).to receive(:lookup_hostname).with("1.2.3.4") { "fake host" }
+
+      @client = Client.new(1, @connection)
     end
 
     describe :ping do
@@ -138,8 +139,9 @@ module AresMUSH
     end
     
     describe :connection_closed do
-      it "should notify the client monitor that the connection closed" do
+      it "should notify the client monitor and dispatcher that the connection closed" do
         expect(@client_monitor).to receive(:connection_closed).with(@client)
+        expect(@dispatcher).to receive(:connection_closed).with(@client)
         @client.connection_closed
       end
     end 

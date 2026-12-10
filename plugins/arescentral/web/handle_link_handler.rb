@@ -17,6 +17,7 @@ module AresMUSH
         end
         
         if (!enactor.compare_password(pw))
+          enactor.update(login_failures: enactor.login_failures + 1)          
           return { error: t('login.invalid_password') }
         end
 

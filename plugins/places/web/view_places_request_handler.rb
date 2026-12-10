@@ -15,6 +15,10 @@ module AresMUSH
           return { error: t('places.scene_already_completed') }
         end
         
+        if (!Scenes.can_read_scene?(enactor, scene))
+          return { error: t('scenes.access_not_allowed') }
+        end
+        
         places = scene.room.places.to_a.sort_by { |p| p.name }.map { |p| {
           name: p.name,
           chars: p.characters.map { |c| {

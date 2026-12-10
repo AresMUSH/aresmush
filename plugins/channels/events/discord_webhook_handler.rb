@@ -15,7 +15,13 @@ module AresMUSH
           Global.logger.debug("Discord Message: user=#{user} nick=#{nickname} message=#{message} channel=#{discord_channel_name}")
         end
         
-        if (Global.read_config('secrets', 'discord', 'api_token') != token)
+        api_token = Global.read_config('secrets', 'discord', 'api_token')
+        
+        if (!api_token) 
+          return { error: "Discord API token not set." }
+        end
+        
+        if (api_token != token)
           if (debug_enabled) 
             Global.logger.debug("Invalid discord API token.")
           end

@@ -62,7 +62,6 @@ apt-get install -y nginx
 echo -e "${ARES_INSTALL_TEXT} Dependency mgmt for ember cli"
 apt-get install -y nodejs
 apt-get install -y npm
-apt-get install -y python
 
 # #########################################################################################
 
@@ -100,13 +99,13 @@ echo -e "${ARES_INSTALL_TEXT} Create an ares user"
 
 RANDOMPW=$(openssl rand 1000 | strings | grep -io [[:alnum:]] | head -n 16 | tr -d '\n')
 PASSWD=${1:-$RANDOMPW}
-ENCRYPTEDPW=$(openssl passwd -1 "$PASSWD")
 
 export ARES_USERNAME="ares"
 
 adduser --disabled-password --gecos "" ${ARES_USERNAME}
 
-usermod -p "$ENCRYPTEDPW" ${ARES_USERNAME}
+echo "${ARES_USERNAME}:${PASSWD}" | chpasswd
+
 
 # Add them to groups
 
@@ -165,6 +164,15 @@ sudo snap install core
 sudo snap refresh core
 sudo snap install --classic certbot
 sudo ln -s /snap/bin/certbot /usr/bin/certbot
+
+# #########################################################################################
+
+echo -e "${ARES_INSTALL_TEXT} Setup firewall"
+
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+sudo ufw allow OpenSSH
+sudo ufw --force enable
 
 # #########################################################################################
 

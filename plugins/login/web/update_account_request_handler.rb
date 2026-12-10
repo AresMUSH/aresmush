@@ -16,6 +16,7 @@ module AresMUSH
         Global.logger.debug "#{enactor.name} updating account info. New name: #{name}."
         
         if (!enactor.compare_password(pw))
+          enactor.update(login_failures: enactor.login_failures + 1)
           return { error: t('login.invalid_password') }
         end
         

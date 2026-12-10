@@ -82,7 +82,6 @@ module AresMUSH
           @game = double
           allow(Game).to receive(:master) { @game }
           allow(@game).to receive(:is_banned_site?) {  false }
-          allow(config_reader).to receive(:get_text).with("blacklist.txt") { "234.56.789\n345.67.890" }
         end
         
         it "should never ban an admin" do
@@ -95,34 +94,6 @@ module AresMUSH
           allow(@char).to receive(:is_admin?) { false }
           expect(@game).to receive(:is_banned_site?).with("123.45.678", "somehost") {  true }          
           expect(Login.is_banned?(@char, "123.45.678", "somehost")).to eq true
-        end
-        
-        it "should not check the proxy blacklist if disabled" do
-          allow(@char).to receive(:is_admin?) { false }
-          allow(Global).to receive(:read_config).with("sites", "ban_proxies") { false }
-          expect(Login.is_banned?(@char, "345.67.890", "somehost")).to eq false
-          
-        end
-      
-        context "proxy enabled" do
-          before do
-            allow(Global).to receive(:read_config).with("sites", "ban_proxies") { true }
-            allow(@char).to receive(:is_admin?) { false }
-          end
-          
-          it "should not check the proxy blacklist for an approved char" do
-            expect(@char).to receive(:is_approved?) { true }
-            expect(Login.is_banned?(@char, "345.67.890", "somehost")).to eq false            
-          end
-        
-          it "should check the proxy blacklist for an anonymous char" do
-            expect(Login.is_banned?(nil, "345.67.890", "somehost")).to eq true            
-          end
-
-          it "should check the proxy blacklist for a non-approved char" do
-            expect(@char).to receive(:is_approved?) { false }
-            expect(Login.is_banned?(@char, "345.67.890", "somehost")).to eq true            
-          end
         end
       end
       

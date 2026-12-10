@@ -104,6 +104,9 @@ module AresMUSH
         end
       
         it "keeps asking plugins if they want the command after an error" do
+          expect(Global.logger).to receive(:error).twice do 
+            Global.logger.debug "Got expected error: #{RSpec.current_example.location}"
+          end
           allow(plugin_manager).to receive(:sorted_plugins) { [ @plugin1, @plugin2 ] }
           expect(@plugin1).to receive(:get_cmd_handler).and_raise("an error")
           expect(@plugin2).to receive(:get_cmd_handler).with(@client, @command, @enactor)
@@ -111,6 +114,9 @@ module AresMUSH
         end
         
         it "catches exceptions from within the command handling" do
+          expect(Global.logger).to receive(:error) do 
+            Global.logger.debug "Got expected error: #{RSpec.current_example.location}"
+          end
           allow(plugin_manager).to receive(:sorted_plugins) { [ @plugin1 ] }
           allow(@plugin1).to receive(:get_cmd_handler).and_raise("an error")
           allow(@command).to receive(:raw) { "raw" }
@@ -119,6 +125,7 @@ module AresMUSH
         end
       
         it "allows a plugin exit exception to bubble up" do
+          expect(Global.logger).to_not receive(:error)
           allow(plugin_manager).to receive(:sorted_plugins) { [ @plugin1 ] }
           allow(@plugin1).to receive(:get_cmd_handler) { true }
           allow(@plugin1).to receive(:get_cmd_handler).and_raise(SystemExit)

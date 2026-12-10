@@ -41,7 +41,15 @@ module AresMUSH
         
         engine_api_port = Global.read_config("server", "engine_api_port")
         web = EngineApiLoader.new
-        web.run(port: engine_api_port)
+        
+        permitted_hosts = Global.read_config("website", "permitted_hosts")
+        if (permitted_hosts)
+          EngineApiServer.set_permitted_hosts(permitted_hosts)
+        end
+        
+        # In default operations, the API proxy runs engine requests through nginx, which needs localhost.
+        # When the API proxy is turned off, this needs to listen on 0.0.0.0 to allow direct connections to the port.
+        web.run(port: engine_api_port, host: (Global.use_api_proxy ? '127.0.0.1' : '0.0.0.0'))
         
         websocket_port = Global.read_config("server", "websocket_port")
         use_https = Global.read_config("server", "use_https")

@@ -129,6 +129,7 @@ module AresMUSH
     # @engineinternal true
     def connection_closed
       Global.client_monitor.connection_closed self
+      Global.dispatcher.connection_closed self
     end
 
     # Do not cache the character object!  It will get stale and out of date.
@@ -146,15 +147,7 @@ module AresMUSH
     end
     
     def self.lookup_hostname(ip)
-      begin
-        Resolv::DNS.open do |dns|
-          dns.timeouts = 1
-          host = dns.getname ip
-          return host.to_s
-        end
-      rescue
-        return ""
-      end
+      Global.client_monitor.lookup_hostname(ip)
     end
     
     # Checks to see if either the IP or hostname is a match with the specified string.

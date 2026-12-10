@@ -6,7 +6,7 @@ module AresMUSH
         id = request.args['id']
         token = request.args['token']
         
-        char = Character.find_one_by_name(id)
+        char = Character[id]
         if (!char)
           return { error: t('webportal.not_found') }
         end

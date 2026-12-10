@@ -19,6 +19,10 @@ module AresMUSH
           return { error: t('webportal.not_found') }
         end
         
+        if (version.page != page)
+          return { error: t('webportal.not_found') }
+        end
+        
         all_versions = page.sorted_versions
         current_index = all_versions.index { |v| v.id == version.id }
         if (!current_index || current_index <= 0)

@@ -11,7 +11,7 @@ module AresMUSH
       config = YAML::load( File.read( File.join( AresMUSH.game_path, "config", "logger.yml" )) )
       logger_config = config['logger'] || {}
 
-      @file_logger = Logger.new('game/logs/log.txt', 
+      @file_logger = Logger.new(File.join(self.logs_path, 'log.txt'),
           logger_config['max_files'] || 10, 
           logger_config['max_size_bytes'] || 125000)
       @file_logger.formatter = proc { |severity, time, progname, msg| format_log_entry(severity, time, msg) }

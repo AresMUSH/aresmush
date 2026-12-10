@@ -47,7 +47,7 @@ module AresMUSH
     
     def self.with_an_event(num, client, enactor, &block)
       events = Event.sorted_events
-      if (num < 0 || num > events.count)
+      if (num < 1 || num > events.count)
         client.emit_failure t('events.invalid_event')
         return
       end
@@ -114,6 +114,16 @@ module AresMUSH
       time.utc.iso8601.gsub(":", "").gsub("-", "")
     end
     
+    def self.ical_text(text)
+      "#{text}"
+        .gsub("%R", "\\n")
+        .gsub("%r", "\\n")
+        .gsub("\\", "\\\\")
+        .gsub(";", "\\;")
+        .gsub(",", "\\,")
+        .gsub(/\\r|\\n|\\r\\n/, "\\n")
+    end
+    
     def self.events_updated
       File.open(Events.ical_path, 'w') do |f|
         f.puts "BEGIN:VCALENDAR\r\n"
@@ -125,8 +135,8 @@ module AresMUSH
           f.puts "UID:#{event.ical_uid}\r\n"
           f.puts "DTSTART:#{Events.format_timestamp(event.starts)}\r\n"
           f.puts "DTSTAMP:#{Events.format_timestamp(event.updated_at)}\r\n"
-          f.puts "SUMMARY:#{event.title}\r\n"
-          f.puts "DESCRIPTION:#{event.description.gsub("%r", "\r\n  ")}\r\n"
+          f.puts "SUMMARY:#{ical_text(event.title)}\r\n"
+          f.puts "DESCRIPTION:#{ical_text(event.description)}\r\n"
           f.puts "END:VEVENT\r\n"
         end
         

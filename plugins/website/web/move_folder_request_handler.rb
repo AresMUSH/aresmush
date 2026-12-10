@@ -8,7 +8,7 @@ module AresMUSH
         enactor = request.enactor
         folder = Website.sanitize_filename(request.args['folder'] || "")
         new_folder = Website.sanitize_filename(request.args['new_folder'] || "")
-        files = request.args['files'] || []
+        files = (request.args['files'] || []).map { |f| Website.sanitize_filename(f) }
 
         error = Website.check_login(request)
         return error if error

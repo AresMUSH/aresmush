@@ -12,6 +12,11 @@ module AresMUSH
       def required_args
         [ self.name ]
       end
+
+      def check_can_build
+        return t('dispatcher.not_allowed') if !Rooms.can_build?(enactor)
+        return nil
+      end
       
       def handle
         area = Area.find_one_by_name(self.name)

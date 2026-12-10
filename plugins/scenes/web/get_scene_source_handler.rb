@@ -23,6 +23,10 @@ module AresMUSH
           return { error: t('webportal.not_found') }
         end
         
+        if (version.scene != scene)
+          return { error: t('webportal.not_found') }
+        end
+        
         all_versions = scene.sorted_log_versions
         current_index = all_versions.index { |v| v.id == version.id }
         if (!current_index || current_index <= 0)

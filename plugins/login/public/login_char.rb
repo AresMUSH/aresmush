@@ -45,6 +45,7 @@ module AresMUSH
       return t('validation.name_too_short') if !name
       return t('validation.name_too_short') if (name.length < 2)
       return t('validation.name_contains_invalid_chars') if (name !~ /^[A-Za-z0-9\'\-]+$/)
+      return t('validation.name_cant_be_numeric') if (name !~ /^[A-Za-z]+$/)
       return t('validation.name_is_restricted') if Login.is_name_restricted?(name)
       return nil
     end

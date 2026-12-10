@@ -87,6 +87,28 @@ module AresMUSH
         expect(SubstitutionFormatter.format("[right(A,6,.)]B")).to eq ".....AB"
       end
       
+      it "should reject giant format values" do
+        expect(SubstitutionFormatter.format("A[space(1000)]B")).to eq "A[space(1000)]B"
+        expect(SubstitutionFormatter.format("A[left(x,1000)]B")).to eq "A[left(x,1000)]B"
+        expect(SubstitutionFormatter.format("A[center(x,1000)]B")).to eq "A[center(x,1000)]B"
+        expect(SubstitutionFormatter.format("A[right(x,1000)]B")).to eq "A[right(x,1000)]B"
+        expect(SubstitutionFormatter.format("A[ansi(abcdefghijkl,test)]B")).to eq "A[ansi(abcdefghijkl,test)]B"
+      end
+      
+      it "should ignore functions with invalid lengths" do
+        expect(SubstitutionFormatter.format("A[space(b)]B")).to eq "A[space(b)]B"
+        expect(SubstitutionFormatter.format("A[left(x,b)]B")).to eq "A[left(x,b)]B"
+        expect(SubstitutionFormatter.format("A[center(x,b)]B")).to eq "A[center(x,b)]B"
+        expect(SubstitutionFormatter.format("A[right(x,b)]B")).to eq "A[right(x,b)]B"
+      end
+
+      it "should ignore functions with missing lengths" do
+        expect(SubstitutionFormatter.format("A[space()]B")).to eq "A[space()]B"
+        expect(SubstitutionFormatter.format("A[left(x)]B")).to eq "A[left(x)]B"
+        expect(SubstitutionFormatter.format("A[center(x)]B")).to eq "A[center(x)]B"
+        expect(SubstitutionFormatter.format("A[right(x)]B")).to eq "A[right(x)]B"
+      end
+      
       it "should replace ansi() with ansi codes" do
         expect(SubstitutionFormatter.format("[ansi(hcB,A)]")).to eq ANSI.bold + ANSI.cyan + ANSI.on_blue + "A" + ANSI.reset
       end

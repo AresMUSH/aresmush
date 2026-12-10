@@ -108,8 +108,9 @@ module AresMUSH
     end
 
     def self.check_password(password)
-      return t('validation.password_too_short') if (password.length < 5)
+      return t('validation.password_too_short') if (password.length < 8)
       return t('validation.password_cant_have_equals') if (password.include?("="))
+      return t('validation.password_too_long') if (password.length > 64)
       return nil
     end
     
@@ -168,7 +169,7 @@ module AresMUSH
     end    
     
     def self.random_link_code
-      (0...8).map { (33 + rand(94)).chr }.join
+      SecureRandom. alphanumeric(20)
     end 
     
     def get_or_create_read_tracker

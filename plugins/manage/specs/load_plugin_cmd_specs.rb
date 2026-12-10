@@ -62,6 +62,9 @@ module AresMUSH
         end
           
         it "should notify client if plugin load has an error" do
+          expect(Global.logger).to receive(:debug) do 
+            puts "Got expected log message: #{RSpec.current_example.location}"
+          end
           allow(plugin_manager).to receive(:load_plugin) { raise "Error" }
           expect(@client).to receive(:emit_failure).with('manage.error_loading_plugin')
           @handler.handle

@@ -2,17 +2,19 @@ module AresMUSH
   module Website
     class GetTextFileRequestHandler
       def handle(request)
-        file = request.args['file']
+        file = Website.sanitize_filename(request.args['file'])
         file_type = request.args['file_type']
         enactor = request.enactor
         
         error = Website.check_login(request)
         return error if error
         
+        if (file.blank? || file_type.blank?)
+          return { error: t('webportal.missing_required_fields', :fields => "file, file_type") }
+        end
+
         if (!Website.can_manage_textfile?(enactor, file_type))
           return { error: t('dispatcher.not_allowed') }
-        else
-          
         end
         
         case file_type

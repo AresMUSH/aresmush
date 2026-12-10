@@ -18,7 +18,7 @@ module AresMUSH
           allow(config_reader).to receive(:clear_config)
           allow(config_reader).to receive(:load_game_config)
           allow(config_reader).to receive(:validate_game_config)
-          allow(help_reader).to receive(:load_game_help)
+          allow(Help).to receive(:reload_help)
           allow(plugin_manager).to receive(:check_plugin_config) { [] }
           @plugin = double
           allow(plugin_manager).to receive(:plugins) { [@plugin] }

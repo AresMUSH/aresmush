@@ -13,7 +13,6 @@ module AresMUSH
         @validator.require_boolean('allow_web_registration')
         @validator.require_boolean('allow_game_tour')
         @validator.require_boolean('allow_web_tour')
-        @validator.check_cron('blacklist_cron')
         @validator.check_cron('cleanup_guests_cron')
         @validator.require_text('registration_not_allowed_message')
         @validator.require_text('tour_not_allowed_message')

@@ -7,6 +7,12 @@ module AresMUSH
   describe Connection do
 
     before do
+      @negotiator = double
+      allow(@negotiator).to receive(:send_naws_request)
+      allow(@negotiator).to receive(:send_charset_request)
+      allow(@negotiator).to receive(:send_mssp_avail)
+      allow(@negotiator).to receive(:is_control?) { false }
+      allow(TelnetNegotiation).to receive(:new) { @negotiator }
       @connection = Connection.new(nil)
     end
       
@@ -49,10 +55,8 @@ module AresMUSH
       before do
         @client = double
         allow(@client).to receive(:id) { 1 }
-        @connection.connect_client @client
-        negotiator = double
-        @connection.negotiator = negotiator
-        allow(negotiator).to receive(:handle_input) do |data|
+        @connection.connect_client @client        
+        allow(@negotiator).to receive(:handle_input) do |data|
           data
         end
       end

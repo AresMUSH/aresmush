@@ -43,7 +43,7 @@ module AresMUSH
           else
             statue_client = Login.find_game_client(statue)
             if (statue_client)           
-              boot_client.emit_failure t('manage.no_longer_statue')
+              statue_client.emit_failure t('manage.no_longer_statue')
             end
                     
             Global.logger.warn "#{statue.name} restored from statue by #{enactor_name}.  #{host_and_ip}"

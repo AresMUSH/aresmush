@@ -214,5 +214,53 @@ module AresMUSH
         expect(@client_monitor.find_web_client(char)).to eq nil
       end
     end
+    
+    
+    describe :lookup_hostname do 
+      before do
+        @dns_stub = double("DNS stub")
+        allow(@dns_stub).to receive(:timeouts=)
+        @ip = "123.45.678.9"
+      end
+      
+      it "should call resolv with a single 1-sec timeout" do
+        expect(@dns_stub).to receive(:timeouts=).with(1)
+        expect(@dns_stub).to receive(:getname).with(@ip) { "example.com" }
+        expect(Resolv::DNS).to receive(:open).and_yield(@dns_stub)
+        expect(@client_monitor.lookup_hostname(@ip)).to eq "example.com"
+      end
+      
+      it "should not call resolv if IP was already recently cached" do
+        @client_monitor.hostname_cache[@ip] = { "hostname" => "example.com", "time" => Time.now - (60*60*5)}
+        expect(Resolv::DNS).to_not receive(:open)
+        expect(@client_monitor.lookup_hostname(@ip)).to eq "example.com"
+      end
+      
+      it "should still call resolv if IP cache value is old" do
+        @client_monitor.hostname_cache[@ip] = { "hostname" => "example.com", "time" => Time.now - (60*60*13)}
+        expect(@dns_stub).to receive(:getname).with(@ip) { "newexample.com" }
+        expect(Resolv::DNS).to receive(:open).and_yield(@dns_stub)
+        expect(@client_monitor.lookup_hostname(@ip)).to eq "newexample.com"
+      end
+      
+      it "should add a new lookup to the cache" do       
+        expect(@dns_stub).to receive(:getname).with(@ip) { "example.com" }
+        expect(Resolv::DNS).to receive(:open).and_yield(@dns_stub)
+        expect(@client_monitor.lookup_hostname(@ip)).to eq "example.com"
+        cache = @client_monitor.hostname_cache[@ip]
+        expect(cache["hostname"]).to eq "example.com"
+        expect(Time.now - cache["time"]).to be < 2
+      end
+      
+      it "should replace an old lookup in the cache" do       
+        @client_monitor.hostname_cache[@ip] = { "hostname" => "example.com", "time" => Time.now - (60*60*13)}
+        expect(@dns_stub).to receive(:getname).with(@ip) { "newexample.com" }
+        expect(Resolv::DNS).to receive(:open).and_yield(@dns_stub)
+        expect(@client_monitor.lookup_hostname(@ip)).to eq "newexample.com"
+        cache = @client_monitor.hostname_cache[@ip]
+        expect(cache["hostname"]).to eq "newexample.com"
+        expect(Time.now - cache["time"]).to be < 2
+      end
+    end
   end
 end

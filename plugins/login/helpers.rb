@@ -1,6 +1,10 @@
 module AresMUSH
   module Login
-    mattr_accessor :blacklist
+
+    def self.blacklist
+      # Deprecated
+      []
+    end
     
     def self.can_access_email?(actor, model)
       return true if actor == model
@@ -67,24 +71,6 @@ module AresMUSH
         return true
       end
             
-      # If the character is not approved and proxy ban is enabled, check the proxy list.
-      return false if !Global.read_config("sites", "ban_proxies")
-      return false if char && char.is_approved?
-
-      if (!Login.blacklist)
-        text = Global.config_reader.get_text('blacklist.txt')
-        if (text)
-          Login.blacklist = text.split("\n")
-        else
-          Login.blacklist = []
-        end
-      end
-      Login.blacklist.each do |s|
-        if (Login.is_site_match?(ip_addr, hostname, s, s))
-          return true
-        end
-      end
-      
       return false
     end
     
@@ -102,26 +88,7 @@ module AresMUSH
       restricted_names = Global.read_config("names", "restricted") || []
       restricted_names = restricted_names.map { |r| r.downcase }
       restricted_names.include?(name.downcase)  
-    end
-    
-    # Can take awhile - call from an Engine.spawn
-    def self.update_blacklist
-      return if (!Global.read_config("sites", "ban_proxies"))
-      Global.logger.debug "Updating blacklist from rhost.com."
-
-      connector = HttpConnector.new      
-      resp = connector.get('http://rhostmush.com/blacklist.txt')
-      blacklist = resp.body
-
-      if (blacklist)
-        blacklist = blacklist.split("\n").select { |b| b != "ip" && !b.empty? }.join("\n")
-        File.open(File.join(AresMUSH.game_path, 'text', 'blacklist.txt'), 'w') do |f|
-          f.puts blacklist
-        end
-      end
-      # Reset the cache so it reloads next time.
-      Login.blacklist = nil
-    end
+    end    
     
     def self.check_login_allowed_status(char, password, ip_addr, hostname)
       if (!Login.can_login?(char))
@@ -336,9 +303,7 @@ module AresMUSH
     end
       
     def self.generate_random_password
-      charset = [('a'..'z'), ('A'..'Z'), ('0'..'9')].map(&:to_a).flatten
-      password = (0...15).map{ charset.to_a[rand(charset.size)] }.join
-      password
+      SecureRandom. alphanumeric(15)
     end
     
     

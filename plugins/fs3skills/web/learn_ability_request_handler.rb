@@ -16,6 +16,10 @@ module AresMUSH
           return { error: t('dispatcher.not_allowed') }
         end
         
+        if (!char.is_approved?) 
+          return { error: t('fs3skills.must_be_approved') }
+        end
+        
         error = FS3Skills.learn_ability(char, ability)
         if (error)
           return { error: error }

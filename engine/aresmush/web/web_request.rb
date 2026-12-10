@@ -20,11 +20,23 @@ module AresMUSH
     
     def enactor
       id = @auth['id']
-      id ? Character.find_one_by_name(id) : nil
+      id ? Character[id] : nil
     end
     
     def log_request
-      Global.logger.debug "Web Request: #{cmd} #{@auth["id"]} #{args} #{enactor ? enactor.name : "Anonymous"}"
+      Global.logger.debug "Web Request: #{cmd} #{@auth["id"]} #{redact(args)} #{enactor ? enactor.name : "Anonymous"}"
+    end
+    
+    def redacted_json
+      stripped = Hash.redact(json, "api_key")
+      stripped = stripped.merge("auth" => redact(json["auth"]))
+      stripped = stripped.merge("args" => redact(json["args"]))
+      stripped
+    end
+    
+    # Redact common arg/auth params. Only works on top-level keys. Does not modify original.
+    def redact(input_hash)
+      Hash.redact(input_hash, "api_key", "token", "password", "confirm_password", "link_code")
     end
   end
 end

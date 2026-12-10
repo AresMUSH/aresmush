@@ -41,21 +41,21 @@ source "${HOME_DIR}/.rvm/scripts/rvm"
 
 echo -e "${ARES_INSTALL_TEXT} Install Ruby version."
 
-rvm install ruby-3.3.6
+rvm install ruby-3.4.11
 
 # #########################################################################################
 
 echo -e "${ARES_INSTALL_TEXT} Use Ruby version."
 
-rvm use ruby-3.3.6
-rvm --default use ruby-3.3.6
+rvm use ruby-3.4.11
+rvm --default use ruby-3.4.11
 
 # #########################################################################################
 
 echo -e "${ARES_INSTALL_TEXT} Ensure proper Ruby version used at startup."
 
 echo "source ${HOME_DIR}/.rvm/scripts/rvm" >> "${HOME_DIR}/.profile"
-echo "rvm use 3.3.6" >> "${HOME_DIR}/.profile"
+echo "rvm use 3.4.11" >> "${HOME_DIR}/.profile"
 
 # #########################################################################################
 
@@ -139,13 +139,25 @@ sudo npm install -g npm
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh" # This loads nvm
-nvm install 18
-nvm use 18
+nvm install 22
+nvm use 22
 
 # #########################################################################################
 
 echo -e "${ARES_INSTALL_TEXT} Installing Ember CLI."
 npm install -g ember-cli
+
+# #########################################################################################
+
+echo -e "${ARES_INSTALL_TEXT} Setup firewall for game port"
+
+sudo ufw allow "Nginx HTTP"
+sudo ufw allow "Nginx HTTPS"
+sudo ufw allow "Nginx Full"
+sudo ufw allow 4200:4203/tcp
+
+echo -e "${ARES_INSTALL_TEXT} NOTE!!! If you are using custom ports, be sure to add them to the firewall."
+
 
 # #########################################################################################
 

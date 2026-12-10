@@ -10,12 +10,16 @@ module AresMUSH
         return error if error
 
         request.log_request
-        
+
+        if (!Channels.can_manage_channels?(enactor))
+          return { error: t('dispatcher.not_allowed') }
+        end
+                  
         msg = ChannelMessage[id]
         if (!msg)
           return { error: t('webportal.not_found') }
         end
-        
+
         msg.update(flagged: flagged)
         
         if (flagged)

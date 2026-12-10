@@ -15,7 +15,7 @@ module AresMUSH
 
         combat = combatant.combat
         acting_for_self = enactor.name == combatant.name
-        can_manage = FS3Combat.can_manage_combat?(enactor, combat)
+        can_manage = FS3Combat.can_manage_combat_from_web?(enactor, combat)
         
         if (! (can_manage || acting_for_self) )
           return { error: t('dispatcher.not_allowed') }

@@ -148,14 +148,18 @@ module AresMUSH
           end # if
         end # each
       end # with error handling
-      Global.logger.error("Unhandled web request: #{request.json}.")
+      Global.logger.error("Unhandled web request: #{request.redacted_json}.")
       return { error: "Oops!  Something went wrong when the website talked to the game.  Please try again and alert staff is the problem persists." }
     end
-            
+
+    def connection_closed(client)
+      self.queue_log.delete client.id
+    end
+
     private
     
     def with_error_handling(client, cmd, &block)
-      return_val = AresMUSH.with_error_handling(client, "Command #{cmd.raw}", &block)
+      return_val = AresMUSH.with_error_handling(client, "Command #{cmd.root}", &block)
       if (!return_val)
         @handled = true
       end

@@ -16,7 +16,7 @@ module AresMUSH
       def handle        
         Scenes.with_a_scene(self.scene_num, client) do |scene|
           can_stop = Scenes.can_manage_scenes?(enactor) || Scenes.can_edit_scene?(enactor, scene)
-          if (scene.temp_room && !can_stop)
+          if (!can_stop)
             client.emit_failure t('dispatcher.not_allowed')
             return
           end

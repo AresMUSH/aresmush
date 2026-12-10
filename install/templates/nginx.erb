@@ -16,8 +16,12 @@ server {
 
 	server_name <%= @nginx_hostname %>;
 
-    client_max_body_size 100M;
-
+  client_max_body_size 10M;
+  server_tokens off;
+  add_header X-Content-Type-Options "nosniff" always;
+  add_header X-Frame-Options "SAMEORIGIN" always;
+  add_header Referrer-Policy "strict-origin-when-cross-origin" always;  
+  
 	location / {
 		# First attempt to serve request as file, then
 		# as directory, then fall back to displaying a 404.

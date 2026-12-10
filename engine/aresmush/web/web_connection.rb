@@ -117,7 +117,7 @@ module AresMUSH
           return;
         end
         
-        if (auth['id'])
+        if (auth && auth['id'])
           enactor = self.check_token(auth['id'], auth['token'])
           if (!enactor)            
             self.close_connection
@@ -130,7 +130,7 @@ module AresMUSH
         if (json_message["type"] == "identify")
           handle_identify(json_message, enactor)
         else
-          Global.logger.warn "Unexpected input from websocket: #{data}"
+          Global.logger.warn "Unexpected input from websocket: #{json_message['type']}"
         end
         
       rescue Exception => e
@@ -173,7 +173,8 @@ module AresMUSH
     
     def get_ip
       begin
-        return self.websocket.get_peername[2,6].unpack('nC4')[1..4].join('.')
+        port, ip = Socket.unpack_sockaddr_in(websocket.get_peername)
+        return ip
       rescue
         return ""
       end

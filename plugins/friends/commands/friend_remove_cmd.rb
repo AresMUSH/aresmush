@@ -17,7 +17,7 @@ module AresMUSH
         result = Friends.find_friendship(enactor, self.name)
       
         if (result[:friendship].nil?)
-          client.emit_failure client.emit_failure result[:error]
+          client.emit_failure result[:error]
           return
         end
       

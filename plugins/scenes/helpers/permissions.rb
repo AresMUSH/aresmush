@@ -40,6 +40,7 @@ module AresMUSH
     end
     
     def self.can_pose_char?(actor, char)
+      return false if !char
       return true if char == actor
       return true if AresCentral.is_alt?(actor, char)
       (char.is_npc? && Scenes.can_control_npcs?(actor))

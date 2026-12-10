@@ -23,7 +23,7 @@ jobs:
     - uses: actions/checkout@v4
     - uses: ruby/setup-ruby@v1
       with:
-        ruby-version: '3.3.6' # Not needed with a .ruby-version, .tool-versions or mise.toml
+        ruby-version: '3.4.11'
         bundler-cache: true # runs 'bundle install' and caches installed gems automatically
     - name: Copy config
       run: cp -R install/game.distr game
