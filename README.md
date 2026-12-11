@@ -1,4 +1,4 @@
-![Build Status](https://travis-ci.org/AresMUSH/aresmush.svg?branch=master)
+[![Unit Tests](https://github.com/AresMUSH/aresmush/actions/workflows/unit-tests.yml/badge.svg)](https://github.com/AresMUSH/aresmush/actions/workflows/unit-tests.yml)
 
 AresMUSH
 ========
