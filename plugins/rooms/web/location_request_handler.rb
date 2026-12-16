@@ -67,6 +67,7 @@ module AresMUSH
           areas: areas,
           icon_types: Global.read_config('rooms', 'icon_types').keys,
           tags: edit_mode ? room.content_tags.join(" ") : room.content_tags,
+          show_exits: Global.read_config('rooms', 'show_exits_on_web') || false
         }
       end
       
