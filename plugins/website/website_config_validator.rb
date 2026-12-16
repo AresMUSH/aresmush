@@ -42,6 +42,10 @@ module AresMUSH
             @validator.add_error "website:default_public_folder is not one of the public_wiki_folders"
           end
           
+          if (Global.read_config("website", "allow_html_in_markdown") && !Global.read_config('website', 'allow_html_in_restricted_wiki'))
+            @validator.add_error "website:allow_html_in_restricted_wiki is disabled even though HTML is enabled everywhere else."
+          end
+          
         rescue Exception => ex
           @validator.add_error "Unknown website config error.  Fix other errors first and try again. #{ex} #{ex.backtrace[0, 3]}"
           

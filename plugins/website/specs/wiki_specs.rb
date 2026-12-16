@@ -137,6 +137,46 @@ module AresMUSH
         end
         
       end
+      
+      describe :allow_html do
+        before do 
+          allow(Global).to receive(:read_config).with("website", "restricted_pages") { [ "home" ] }
+        end
+        
+        context "restricted page" do
+          it "should allow html if the restricted setting is true" do
+            page = WikiPage.new(name: "home")
+            expect(Global).to receive(:read_config).with("website", "allow_html_in_restricted_wiki") { true }
+            expect(Global).to receive(:read_config).with("website", "allow_html_in_markdown") { false }
+            expect(page.allow_html?).to eq true
+          end
+          
+          it "should not allow html if the restricted setting is false" do
+            page = WikiPage.new(name: "home")
+            expect(Global).to receive(:read_config).with("website", "allow_html_in_restricted_wiki") { false }
+            expect(Global).to receive(:read_config).with("website", "allow_html_in_markdown") { true }
+            expect(page.allow_html?).to eq false
+          end          
+        end
+        
+        context "normal page" do
+          it "should allow html if the global setting is true" do
+            page = WikiPage.new(name: "test")
+            expect(Global).to receive(:read_config).with("website", "allow_html_in_restricted_wiki") { false }
+            expect(Global).to receive(:read_config).with("website", "allow_html_in_markdown") { true }
+            expect(page.allow_html?).to eq true
+          end
+          
+          it "should not allow html if the global setting is false" do
+            page = WikiPage.new(name: "test")
+            expect(Global).to receive(:read_config).with("website", "allow_html_in_restricted_wiki") { true }
+            expect(Global).to receive(:read_config).with("website", "allow_html_in_markdown") { false }
+            expect(page.allow_html?).to eq false
+          end          
+        end
+        
+        
+      end
     end
   end
 end
