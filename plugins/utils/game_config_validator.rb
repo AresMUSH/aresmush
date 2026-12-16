@@ -13,7 +13,6 @@ module AresMUSH
         check_datetime
         check_plugins
         check_server
-        check_sites
         check_skin
         check_names
         
@@ -83,12 +82,6 @@ module AresMUSH
           validator.add_error "server:hostname should not have http in it. Just use the raw hostname, e.g., yourgame.aresmush.com"
         end
         
-        self.error_list.concat(validator.errors)
-      end
-      
-      def check_sites
-        validator = Manage::ConfigValidator.new("sites")
-        validator.require_boolean('ban_proxies')
         self.error_list.concat(validator.errors)
       end
       
