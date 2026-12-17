@@ -43,7 +43,7 @@ module AresMUSH
           end
           
           if (Global.read_config("website", "allow_html_in_markdown") && !Global.read_config('website', 'allow_html_in_restricted_wiki'))
-            @validator.add_error "website:allow_html_in_restricted_wiki is disabled even though HTML is enabled everywhere else."
+            @validator.add_error "website:allow_html_in_restricted_wiki is disabled even though allow_html_in_markdown is enabled."
           end
           
         rescue Exception => ex

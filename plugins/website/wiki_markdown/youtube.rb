@@ -12,11 +12,11 @@ module AresMUSH
     
     class YoutubeMarkdownExtension
       def self.regex
-        /\[\[youtube ([^\]]*)\]\]/i
+        /(<p>)?(<br>)?\[\[youtube ([^\]]*)\]\](<\/?br\/?>)?(<\/p>)?/i
       end
       
       def self.parse(matches)
-        input = matches[1]
+        input = matches[3]
         return "" if !input
 
         template = YoutubeExtensionTemplate.new(input)
