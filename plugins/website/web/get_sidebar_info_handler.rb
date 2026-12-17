@@ -20,7 +20,6 @@ module AresMUSH
           upcoming_events: Events::UpcomingEventsRequestHandler.new.handle(request),
           recent_scenes: Scenes.get_recent_scenes_web_data,
           recent_forum: Forum.get_recent_forum_posts_web_data(enactor),
-          happenings: Who::WhoRequestHandler.new.handle(request),
           recent_changes: Website.recent_changes(enactor, true, 10),
           left_sidebar: Global.read_config('website', 'left_sidebar'),
           hide_searchbox: Global.read_config('website', 'hide_searchbox'),
