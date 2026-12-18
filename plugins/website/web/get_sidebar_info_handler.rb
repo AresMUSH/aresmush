@@ -1,13 +1,34 @@
 module AresMUSH
   module Website
+    mattr_accessor :sidebar_cache
+    
     class GetSidebarInfoRequestHandler
       def handle(request)
         enactor = request.enactor
         
         error = Website.check_login(request, true)
         return error if error
-        
-        
+                
+        if (!Website.sidebar_cache)
+          Website.sidebar_cache = {}
+        end
+
+        # All anon users can share a cache
+        enactor_cache_id = enactor ? "#{enactor.id}" : "#-1"
+        enactor_cache = Website.sidebar_cache[enactor_cache_id]
+
+        if (enactor_cache && (Time.now - enactor_cache[:timestamp] <= 60))
+          Global.logger.debug "Returning cached sidebar for #{enactor_cache_id}"
+          return enactor_cache
+        else
+          Global.logger.debug "Building new sidebar cache for #{enactor_cache_id}"
+          sidebar_data = build_sidebar_data(enactor, request)
+          Website.sidebar_cache[enactor.id] = sidebar_data
+          return sidebar_data
+        end
+      end
+      
+      def build_sidebar_data(enactor, request)
         if (enactor && enactor.token_secs_remaining < (8 * 60 * 60) && enactor.token_secs_remaining > 0)
           token_expiry_warning = TimeFormatter.format(enactor.token_secs_remaining)
         else

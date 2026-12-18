@@ -6,13 +6,11 @@ module AresMUSH
       end
       
       def self.parse(matches)
-        puts matches.inspect
         tag = matches[3]
         attrs = matches[4].split(" ").select { |a| a.start_with?("class=") }.join("")
 
         return "" if !tag
         
-        puts "<#{tag} #{attrs}>"
         "<#{tag} #{attrs}>"
       end
     end
