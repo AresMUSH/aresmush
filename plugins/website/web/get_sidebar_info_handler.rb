@@ -18,10 +18,8 @@ module AresMUSH
         enactor_cache = Website.sidebar_cache[enactor_cache_id]
 
         if (enactor_cache && (Time.now - enactor_cache[:timestamp] <= 60))
-          Global.logger.debug "Returning cached sidebar for #{enactor_cache_id}"
           return enactor_cache
         else
-          Global.logger.debug "Building new sidebar cache for #{enactor_cache_id}"
           sidebar_data = build_sidebar_data(enactor, request)
           Website.sidebar_cache[enactor_cache_id] = sidebar_data
           return sidebar_data
