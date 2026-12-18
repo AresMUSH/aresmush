@@ -3,9 +3,7 @@ module AresMUSH
     class MarkdownPreviewRequestHandler
       def handle(request)
         text = request.args['text']
-        preview_html = request.args['previewHtml'] ? 
-          request.args['previewHtml'].to_bool : 
-          Global.read_config("website", "allow_html_in_markdown")               
+        preview_html = request.args['previewHtml'] ? request.args['previewHtml'].to_bool : Website.allow_html?           
         
         error = Website.check_login(request)
         return error if error              

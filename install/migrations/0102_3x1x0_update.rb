@@ -14,7 +14,7 @@ module AresMUSH
         
         Global.logger.debug "Add restricted wiki edit option."
         config = DatabaseMigrator.read_config_file("website.yml")
-        config['website']['allow_html_in_restricted_wiki'] = config['website']['allow_html_in_markdown']
+        config['website']['allow_html_in_restricted_wiki'] = Website.allow_html?
         DatabaseMigrator.write_config_file("website.yml", config)    
       end
     end

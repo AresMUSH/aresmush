@@ -14,11 +14,12 @@ module AresMUSH
         advantages = FS3Skills.advantages.sort_by { |a| a['name'] }.map { |a| { name: a['name'], description: a['desc'] } }
         
         {
-          attrs_blurb: Website.format_markdown_for_html(FS3Skills.attr_blurb),
-          action_blurb: Website.format_markdown_for_html(FS3Skills.action_blurb),
-          background_blurb: Website.format_markdown_for_html(FS3Skills.bg_blurb),
-          language_blurb: Website.format_markdown_for_html(FS3Skills.language_blurb),
-          advantages_blurb:  Website.format_markdown_for_html(FS3Skills.advantages_blurb),          
+          # Allow HTML in all the blurbs
+          attrs_blurb: Website.format_markdown_for_html(FS3Skills.attr_blurb, true),
+          action_blurb: Website.format_markdown_for_html(FS3Skills.action_blurb, true),
+          background_blurb: Website.format_markdown_for_html(FS3Skills.bg_blurb, true),
+          language_blurb: Website.format_markdown_for_html(FS3Skills.language_blurb, true),
+          advantages_blurb:  Website.format_markdown_for_html(FS3Skills.advantages_blurb, true),         
           
           attrs: attrs,
           action_skills: action_skills,
