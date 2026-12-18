@@ -243,3 +243,7 @@ website:
   website_code_path: "/home/ares/ares-webportal"
   wiki_aliases:
     main: home
+  cleanup_sidebar_cache_cron:
+    minute:
+    - 0
+    - 30
