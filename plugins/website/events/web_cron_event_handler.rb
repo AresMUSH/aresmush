@@ -6,6 +6,11 @@ module AresMUSH
         if Cron.is_cron_match?(config, event.time)
           cleanup_char_backups
         end
+        
+        config = Global.read_config("website", "cleanup_sidebar_cache_cron")
+        if Cron.is_cron_match?(config, event.time)
+          cleanup_sidebar_cache
+        end
       end      
       
       def cleanup_char_backups
@@ -15,6 +20,12 @@ module AresMUSH
             backup.delete
           end
         end
+      end
+      
+      def cleanup_sidebar_cache
+        return if !Website.sidebar_cache
+        Global.logger.debug "Cleaning up sidebar cache."
+        Website.sidebar_cache.delete_if { |k, v| Time.now - v[:timestamp] > 60 }
       end
       
     end

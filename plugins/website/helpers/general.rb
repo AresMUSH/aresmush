@@ -35,6 +35,11 @@ module AresMUSH
       end
     end
     
+    # General setting - you can also selectively enable html in restricted wiki pages via allow_html_in_restricted_wiki
+    def self.allow_html?
+      Global.read_config('website', 'allow_html_in_markdown') || false
+    end
+    
     def self.check_login(request, allow_anonymous = false)
       return nil if allow_anonymous
       return { error: "You need to log in first." } if !request.enactor
@@ -109,7 +114,7 @@ module AresMUSH
     
     def self.welcome_text
       text = Global.config_reader.get_text('website.txt')
-      Website.format_markdown_for_html(text)
+      Website.format_markdown_for_html(text, true) # allow HTML
     end
     
     def self.engine_api_keys

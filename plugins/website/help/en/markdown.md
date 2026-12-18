@@ -168,12 +168,18 @@ You can include an auto-generated table of contents with level 2 and 3 headers. 
 
 `[[toc]]`
 
-## Spans, Divs, and Pre-Formatted Blocks
+## HTML-lite Blocks (div, span, etc.)
 
-Using the raw `<div></div>`, `<span></span>` and `<pre></pre>` block tags often doesn't work the way you want for a variety of technical reasons.  Instead you can use the div/span/pre wiki extensions.
+Even on games where HTML in markdown is disabled, you can use some HTML-lite blocks:
+
+* div and span
+* tables (table, thead, tbody, th, tr, td)
+* pre
+
+Text within the blocks are treated as markdown (except for `pre`, which is preformatted). You can add a "class" attribute to the block, but no other HTML attributes are allowed.
 
 `[[div class="someClass"]]`
-`Some text`
+`Some markdown text`
 `[[/div]]`
 
 ## Create Wiki Button

@@ -13,10 +13,6 @@ module AresMUSH
         error = Website.check_login(request, true)
         return error if error
         
-        if (turnstile.is_enabled? && !turnstile.verify(turnstile_response))
-          return { error: t('login.captcha_failed') }
-        end
-        
         if (!char)
           return { error: t('login.invalid_name_or_password') }
         end
@@ -26,6 +22,12 @@ module AresMUSH
             return { error: t('webportal.only_switch_arescentral_alts') }
           end
         else
+
+          # Don't check turnstile for alt switching
+          if (turnstile.is_enabled? && !turnstile.verify(turnstile_response))
+            return { error: t('login.captcha_failed') }
+          end
+        
           result = Login.check_login_allowed_status(char, pw, request.ip_addr, request.hostname)
         
           if result[:status] == 'error'

@@ -48,7 +48,8 @@ module AresMUSH
         
         decoded_data = Base64.decode64(data.after(','))
         
-        size_kb = decoded_data.bytesize
+        size_kb = decoded_data.bytesize / 1000
+
         if (size_kb > max_upload_kb && !is_wiki_admin)
           return { error: t('webportal.max_upload_kb', :kb => max_upload_kb) }
         end

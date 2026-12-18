@@ -37,7 +37,7 @@ module AresMUSH
           end
           text = page.text
         else
-          text = Website.format_markdown_for_html page.text
+          text = Website.format_markdown_for_html page.text, page.allow_html?
         end
         
         can_edit = enactor && enactor.is_approved? && !lock_info && ( can_manage_wiki || !restricted_page )
@@ -75,7 +75,8 @@ module AresMUSH
           can_do_minor_edits: can_manage_wiki,
           current_version_id: page.current_version.id,
           breadcrumbs: breadcrumbs,
-          can_change_name: can_edit
+          can_change_name: can_edit,
+          preview_html: page.allow_html?
         }
       end
     end

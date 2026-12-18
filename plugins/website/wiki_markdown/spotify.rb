@@ -13,11 +13,11 @@ module AresMUSH
     
     class SpotifyMarkdownExtension
       def self.regex
-        /\[\[spotify ([^\]]*)\]\]/i
+        /(<p>)?(<br>)?\[\[spotify ([^\]]*)\]\](<\/?br\/?>)?(<\/p>)?/i
       end
       
       def self.parse(matches)
-        input = matches[1]
+        input = matches[3]
         return "" if !input
 
         linktype = "playlist"

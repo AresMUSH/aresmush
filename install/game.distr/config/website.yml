@@ -7,14 +7,33 @@ website:
     wiki_edit:
       type: portal
       message: Edited a wiki page.
-  allow_html_in_markdown: true
+  allow_html_in_markdown: false
+  allow_html_in_restricted_wiki: false
+  char_backup_cleanup_cron:
+    hour:
+    - 3
+    minute:
+    - 14
   character_gallery_group: Faction
   character_gallery_subgroup: Position
+  default_public_folder: misc
+  hide_searchbox: true
   left_sidebar: false
+  max_body_size_kb: 500
   max_folder_size_kb: 2000
   max_upload_size_kb: 300
+  permissions:
+    manage_theme: Edit web portal CSS, colors, and theme images.
+    manage_wiki: Create and delete restricted wiki pages and override folder and file
+      upload limits.
+  permitted_hosts: []
+  public_wiki_folders:
+  - misc
   restricted_pages:
   - home
+  shortcuts:
+    wiki: website
+    website/archive: website/export
   sitemap_update_cron:
     hour:
     - 2
@@ -216,28 +235,15 @@ website:
       route: search-forum
     - title: Search Jobs/Requests
       route: search-jobs
-  website_code_path: "/home/ares/ares-webportal"
-  wiki_aliases:
-    main: home
-  permissions:
-    manage_theme: Edit web portal CSS, colors, and theme images.
-    manage_wiki: Create and delete restricted wiki pages and override folder and file
-      upload limits.
   uploadable_extensions:
   - ".jpg"
   - ".png"
   - ".gif"
   - ".jpeg"
-  char_backup_cleanup_cron:
-    hour:
-    - 3
+  website_code_path: "/home/ares/ares-webportal"
+  wiki_aliases:
+    main: home
+  cleanup_sidebar_cache_cron:
     minute:
-    - 14
-  shortcuts:
-    wiki: website
-    website/archive: website/export
-  hide_searchbox: true
-  public_wiki_folders:
-  - misc
-  default_public_folder: misc
-  permitted_hosts: []
+    - 0
+    - 30

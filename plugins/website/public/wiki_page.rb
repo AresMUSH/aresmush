@@ -100,5 +100,15 @@ module AresMUSH
         return nil
       end
     end
+    
+    def is_restricted?
+      Website.is_restricted_wiki_page?(self)
+    end
+    
+    def allow_html?
+      global_setting = Website.allow_html?
+      restricted_setting = Global.read_config("website", "allow_html_in_restricted_wiki")
+      self.is_restricted? ? restricted_setting : global_setting
+    end
   end
 end

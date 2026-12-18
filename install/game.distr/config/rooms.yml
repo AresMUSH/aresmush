@@ -28,4 +28,5 @@ rooms:
   icon_types:
     star: fas fa-star
   icon_legend:
-    star: "Featured"
+    star: Featured
+  show_exits_on_web: false

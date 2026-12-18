@@ -290,6 +290,7 @@ module AresMUSH
     end
     
     def self.web_session_info(char)
+      (notification_count, alts) = Login.build_alt_web_data(char) 
       {
         token: char.login_api_token,
         name: char.name,
@@ -298,8 +299,41 @@ module AresMUSH
         is_admin: char.is_admin?,
         is_coder: char.is_coder?,
         is_theme_mgr: (!char.is_admin? && Website.can_manage_theme?(char)),
-        screen_reader: char.screen_reader        
+        screen_reader: char.screen_reader,
+        alts: alts,
+        notification_count: notification_count
       }
+    end
+    
+    def self.build_alt_web_data(char)
+      notification_count = nil
+      alt_data = nil
+      
+      if (char)
+        notification_count = char.unread_notifications.count          
+        if (char.handle)
+          alts = AresCentral.alts(char) # Note - will include the original character
+          alt_data = []
+          if (alts.count > 1)
+            alts.each do |alt|
+              alt_data << {
+              name: alt.name,
+              id: alt.id,
+              avatar: Website.avatar_info(alt)
+              }
+              if (alt != char)
+                notification_count += alt.unread_notifications.count
+              end
+            end
+          else
+            alt_data = nil
+          end
+        else
+          alt_data = nil
+        end
+      end
+      
+      [notification_count, alt_data]
     end
       
     def self.generate_random_password

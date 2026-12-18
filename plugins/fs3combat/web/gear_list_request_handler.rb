@@ -10,7 +10,7 @@ module AresMUSH
           mounts: build_list(FS3Combat.mounts),
           allow_vehicles: FS3Combat.vehicles_allowed?,
           allow_mounts: FS3Combat.mounts_allowed?,
-          gear_blurb: gear_blurb.blank? ? nil : Website.format_markdown_for_html(gear_blurb)
+          gear_blurb: gear_blurb.blank? ? nil : Website.format_markdown_for_html(gear_blurb, true) # Allow HTML
         } 
       end
       

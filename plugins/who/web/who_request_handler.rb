@@ -8,9 +8,18 @@ module AresMUSH
         return error if error
         
         who = {}
-    
-        Who.all_online.each do |char|
+        online_chars = Who.all_online
+        
+        
+        online_chars.each do |char|
           who[char.name] = build_web_who_data(char)
+        end
+        
+        # Sometimes the web client isn't activated yet if you refresh while on the who page, so manually
+        # add the enactor to the list.
+        if (enactor && !who.has_key?(enactor.name))
+          who[enactor.name] = build_web_who_data(enactor)
+          who[enactor.name][:status] = "web-active"
         end
           
         {

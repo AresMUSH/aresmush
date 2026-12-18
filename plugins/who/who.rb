@@ -38,6 +38,7 @@ module AresMUSH
       when "who"
         return WhoRequestHandler
       end
+      nil
     end
     
     def self.check_config
