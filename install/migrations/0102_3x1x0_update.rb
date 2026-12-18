@@ -17,7 +17,7 @@ module AresMUSH
         config['website']['allow_html_in_restricted_wiki'] = Website.allow_html?
         
         Global.logger.debug "Add cleanup sidebar cache cron."
-        config['website']['cleanup_sidebar_cache_cron'] = { 'minute' => [0, 15, 30, 45] }
+        config['website']['cleanup_sidebar_cache_cron'] = { 'minute' => [0, 30] }
         
         DatabaseMigrator.write_config_file("website.yml", config)
       end
