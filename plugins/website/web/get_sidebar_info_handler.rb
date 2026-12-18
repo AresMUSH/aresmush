@@ -23,7 +23,7 @@ module AresMUSH
         else
           Global.logger.debug "Building new sidebar cache for #{enactor_cache_id}"
           sidebar_data = build_sidebar_data(enactor, request)
-          Website.sidebar_cache[enactor.id] = sidebar_data
+          Website.sidebar_cache[enactor_cache_id] = sidebar_data
           return sidebar_data
         end
       end
