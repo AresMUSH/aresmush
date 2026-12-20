@@ -7,11 +7,14 @@ module AresMUSH
       
       def self.parse(matches)
         tag = matches[3]
-        attrs = matches[4].split(" ").select { |a| a.start_with?("class=") }.join("")
+        attrs = matches[4]
+        if (!attrs.blank?)
+          attrs = " #{matches[4][/class\s*=\s*"[^"]+"/]}"
+        end
 
         return "" if !tag
         
-        "<#{tag} #{attrs}>"
+        "<#{tag}#{attrs}>"
       end
     end
     
