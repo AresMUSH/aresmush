@@ -177,6 +177,32 @@ module AresMUSH
         
         
       end
+      
+      describe :html_tag_block do
+        it "should handle an empty div block" do
+          matches = "[[div]]".match(StartHtmlBlockMarkdownExtension.regex)
+          str = StartHtmlBlockMarkdownExtension.parse(matches)
+          expect(str).to eq "<div>"
+        end
+
+        it "should handle a simple div block" do
+          matches = "[[div class=\"foo\"]]".match(StartHtmlBlockMarkdownExtension.regex)
+          str = StartHtmlBlockMarkdownExtension.parse(matches)
+          expect(str).to eq "<div class=\"foo\">"
+        end
+
+        it "should handle a div block with multiple classes and wacky spacing" do
+          matches = "[[div class=  \"foo bar  \"  ]]".match(StartHtmlBlockMarkdownExtension.regex)
+          str = StartHtmlBlockMarkdownExtension.parse(matches)
+          expect(str).to eq "<div class=  \"foo bar  \">"
+        end
+        
+        it "should ignore style in div block" do
+          matches = "[[div style=\"baz\" class=\"foo-bar\"]]".match(StartHtmlBlockMarkdownExtension.regex)
+          str = StartHtmlBlockMarkdownExtension.parse(matches)
+          expect(str).to eq "<div class=\"foo-bar\">"
+        end
+      end
     end
   end
 end
