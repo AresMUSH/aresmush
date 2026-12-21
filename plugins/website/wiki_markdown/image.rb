@@ -3,12 +3,11 @@ module AresMUSH
     
     class ImageExtensionTemplate < ErbTemplateRenderer
              
-      attr_accessor :source, :style, :align, :url, :title
+      attr_accessor :source, :classes, :url, :title
                      
-      def initialize(source, style, align, url, title)
+      def initialize(source, classes, url, title)
         @source = source
-        @style = style
-        @align = align
+        @classes = classes
         @url = url
         @title = title
         
@@ -25,47 +24,41 @@ module AresMUSH
         input = matches[1]
         return "" if !input
         
-        style = ""
+        classes = ""
         source = ""
-        align = ""
-        url = ""
-        options = input.split(' ')
-        options.each do |opt|
-          option_name = opt.before('=') || ""
-          option_value = opt.after('=') || ""
+        title = ""
+        url = nil
         
-          case option_name.downcase.strip
-          when 'width'
-            style << " width:#{option_value};"
-          when 'height'
-            style << " height:#{option_value};"
-          when 'center', 'left', 'right'
-            align = opt.strip
-          when 'source', 'src'
-            source = option_value.strip
-          when 'url', 'link'
-            url = option_value.strip
-          else
-            source = opt.strip
-          end
+        source = input.first(" ")
+        options = input.rest(" ") || ""
+        
+        if (!source)
+          raise "Image missing source attr."
+        end
+        
+        if (options.match(/title=\"([^\"]+)\"/))
+          title = $1
+        end
+        
+        if (options.match(/url=\"([^\"]+)\"/))
+          url = $1
+        end
+        
+        if (options.match(/class=\"([^\"]+)\"/))
+          classes = $1
         end
       
         source = source.downcase.strip
-        if (!source.start_with?('/game/uploads'))
+        if (source.start_with?("game/uploads"))
+          # They forgot the leading slash
+          source = "/#{source}"
+        elsif (source.start_with?("https://") || source.start_with?("/game/uploads"))
+          # Ignore - already formatted
+        else
           source = "/game/uploads/#{source}"
         end
         
-        parts = source.gsub("/game/uploads/", "").split("/")
-        folder = parts[0]
-        name = parts[1]
-        file_meta = WikiFileMeta.find_meta(folder, name)
-        title = file_meta ? file_meta.description : ''
-        
-        if url.blank?
-          url = "/file/#{folder}/#{name}"
-        end
-        
-        template = ImageExtensionTemplate.new(source, style, align, url, title)
+        template = ImageExtensionTemplate.new(source, classes, url, title)
         template.render
       end
     end

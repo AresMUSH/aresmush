@@ -1179,16 +1179,47 @@ img {
     max-width: 100%;
 }
 
-.image-container.center img {
+.image-container.center img, .image-container.image-center img {
     display: block;
     margin-left: auto;
     margin-right: auto;
 }
 
-.image-container.right img {
+.image-container.right img, .image-container.image-right img {
     display: block;
     margin-left: auto;
     margin-right: 0;
+}
+
+.image-container.left img, .image-container.image-left img {
+    display: block;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.image-container.image-tiny img {
+  max-width: 100px;
+  max-height: 100px;
+}
+
+.image-container.image-small img {
+  max-width: 200px;
+  max-height: 200px;
+}
+
+.image-container.image-medium img {
+  max-width: 400px;
+  max-height: 400px;
+}
+
+.image-container.image-large img {
+  max-width: 600px;
+  max-height: 600px;
+}
+
+.image-container.image-xl img {
+  max-width: 800px;
+  max-height: 800px;
 }
 
 .icon-status-web-active {

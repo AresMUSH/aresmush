@@ -50,9 +50,19 @@ For a basic image, the regular markdown syntax will suffice.  Note that images l
 
 `![Image Alt Text](/game/uploads/misc/pic.jpg)`
 
-You can display images with some easy formatting options, including height, width and alignment (left, right or center) and a url to link to.  All of the formatting options can be omitted.
+The image widget lets you display images with easy formatting options.
 
-`[[image /game/uploads/pic.jpg height=50px width=100px url=http://google.com center]]`
+You can display images with some easy formatting options. Note that the options must come AFTER the image source, and all are optional.
+
+`[[image misc/pic.jpg class="image-tiny image-center" url="http://google.com" title="My Picture"]]`
+
+The image source can be either an absolute url (`https://example.com/pic.jpg`) or a local one (`folder/file.jpg`). You do not need the game/uploads part for the image widget, but it doesn't hurt to add it.
+
+The options are:
+
+* `class` - Your own custom class, or one for image size (`image-SOMESIZE`) and alignment (`image-SOMEALIGNMENT`). Sizes are tiny, small, medium, large, xl. Alignments are left, right, center.
+* `url` - A URL to link to.
+* `title` - Title / alt text.
 
 
 ## Tables
