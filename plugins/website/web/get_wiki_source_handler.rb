@@ -19,7 +19,7 @@ module AresMUSH
           return { error: t('webportal.not_found') }
         end
         
-        if (version.page != page)
+        if (version.wiki_page != page)
           return { error: t('webportal.not_found') }
         end
         
