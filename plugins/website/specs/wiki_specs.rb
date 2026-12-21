@@ -203,6 +203,57 @@ module AresMUSH
           expect(str).to eq "<div class=\"foo-bar\">"
         end
       end
+      
+      describe :image_block do
+        it "should handle image with just a local source" do
+          matches = "[[image pic.jpg]]".match(ImageMarkdownExtension.regex)
+          str = ImageMarkdownExtension.parse(matches)
+          expect(str).to eq "[[div class=\"image-container \"]]\n![](/game/uploads/pic.jpg)\n[[/div]]"
+        end
+        
+        it "should handle image with a title" do
+          matches = "[[image pic.jpg title=\"My Picture\"]]".match(ImageMarkdownExtension.regex)
+          str = ImageMarkdownExtension.parse(matches)
+          expect(str).to eq "[[div class=\"image-container \"]]\n![My Picture](/game/uploads/pic.jpg)\n[[/div]]"
+        end
+        
+        it "should handle image with a url" do
+          matches = "[[image pic.jpg url=\"https://example.com\"]]".match(ImageMarkdownExtension.regex)
+          str = ImageMarkdownExtension.parse(matches)
+          expect(str).to eq "[[div class=\"image-container \"]]\n[![](/game/uploads/pic.jpg)](https://example.com)\n[[/div]]"
+        end
+        
+        it "should handle image with some classes" do
+          matches = "[[image pic.jpg class=\"img-center img-tiny\"]]".match(ImageMarkdownExtension.regex)
+          str = ImageMarkdownExtension.parse(matches)
+          expect(str).to eq "[[div class=\"image-container img-center img-tiny\"]]\n![](/game/uploads/pic.jpg)\n[[/div]]"
+        end
+        
+        it "should handle image with full options" do
+          matches = "[[image pic.jpg url=\"https://example.com\" class=\"img-center img-tiny\" title=\"My Picture\"]]".match(ImageMarkdownExtension.regex)
+          str = ImageMarkdownExtension.parse(matches)
+          expect(str).to eq "[[div class=\"image-container img-center img-tiny\"]]\n[![My Picture](/game/uploads/pic.jpg)](https://example.com)\n[[/div]]"
+        end
+        
+        it "should handle an absolute image source" do
+          matches = "[[image https://example.com/pic.jpg]]".match(ImageMarkdownExtension.regex)
+          str = ImageMarkdownExtension.parse(matches)
+          expect(str).to eq "[[div class=\"image-container \"]]\n![](https://example.com/pic.jpg)\n[[/div]]"
+        end
+        
+        it "should handle an unnecessary game uploads image source" do
+          matches = "[[image /game/uploads/pic.jpg]]".match(ImageMarkdownExtension.regex)
+          str = ImageMarkdownExtension.parse(matches)
+          expect(str).to eq "[[div class=\"image-container \"]]\n![](/game/uploads/pic.jpg)\n[[/div]]"
+        end
+        
+        it "should handle a game uploads image source missing a leading slash" do
+          matches = "[[image game/uploads/pic.jpg]]".match(ImageMarkdownExtension.regex)
+          str = ImageMarkdownExtension.parse(matches)
+          expect(str).to eq "[[div class=\"image-container \"]]\n![](/game/uploads/pic.jpg)\n[[/div]]"
+        end
+
+      end
     end
   end
 end

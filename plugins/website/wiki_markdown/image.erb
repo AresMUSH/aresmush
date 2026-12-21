@@ -1,3 +1,7 @@
-<div class="image-container <%= align %>">
-<a href="<%= url %>"><img src="<%= source %>" style="<%= style %>" title="<%= title %>"></img></a>
-</div>
+[[div class="image-container <%= classes %>"]]
+<% if url %>
+[![<%= title %>](<%= source %>)](<%= url %>)
+<% else %>
+![<%= title %>](<%= source %>)
+<% end %>
+[[/div]]

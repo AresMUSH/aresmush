@@ -13,7 +13,7 @@ module AresMUSH
       end    
       
       def sanitize(filename)
-        Website.sanitize_filename(filename)
+        filename.gsub("..", "")
       end  
     end
     

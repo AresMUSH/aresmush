@@ -15,6 +15,8 @@ module AresMUSH
       end
     end
     
+    # Holover from logs converted from wikidot. They would have the [[html]]some html[[/html]]
+    # Ares either blocks HTML or allows it natively in the markdown, depending on game settings.
     class WikidotHtml
       def self.regex
         /\[\[\/?html\]\]/i

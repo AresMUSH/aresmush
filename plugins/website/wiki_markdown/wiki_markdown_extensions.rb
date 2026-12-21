@@ -4,17 +4,16 @@ module AresMUSH
     
     module WikiMarkdownExtensions
       
+      # These ones must produce markdown, otherwise they will be broken if allow_html is off.
       def self.preprocess_tags
         [
           IncludeMarkdownExtension, # NOTE!!  Do includes first, otherwise any extensions inside them won't be expanded properly.
           WikidotExternalLinkMarkdownExtension,
-          WikidotInternalLinkMarkdownExtension,
           WikidotHeading,
-          WikidotAnchor,
           WikidotCenter,
-          ImageMarkdownExtension,
           WikidotEndCenter,
           WikidotHtml,
+          ImageMarkdownExtension,
           SpeechBracketExtension
         ]
       end
@@ -25,20 +24,26 @@ module AresMUSH
           # beng marked as HTML instead of markdown.
           
           WikidotItalics,
-          CharacterGalleryMarkdownExtension,
+          WikidotAnchor,
+          WikidotInternalLinkMarkdownExtension,
+          CreateWikiPageButton,
+                    
           MusicPlayerMarkdownExtension,
           SpotifyMarkdownExtension,
           YoutubeMarkdownExtension,
           PinterestMarkdownExtension,
+          
           StartCollapsibleMarkdownExtension,
           EndCollapsibleMarkdownExtension,
+          
+          CharacterGalleryMarkdownExtension,
           PageListMarkdownExtension,
           CategoryListMarkdownExtension,
           SceneListMarkdownExtension,
           PlotSceneListMarkdownExtension,
+
           StartHtmlBlockMarkdownExtension,
-          EndHtmlBlockMarkdownExtension,
-          CreateWikiPageButton
+          EndHtmlBlockMarkdownExtension
         ]
       end
       
