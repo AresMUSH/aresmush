@@ -129,7 +129,7 @@ module AresMUSH
   
       def self.clean_anchor(text)
         anchor = (text || "").parameterize().downcase
-        CGI.escape(anchor)
+        CGI.escape("section-#{anchor}")
       end
     end
   end
