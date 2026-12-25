@@ -38,17 +38,36 @@ module AresMUSH
         expect(Character.check_name("A")).to eq "validation.name_too_short"
       end
       
+      it "should fail if name has only numbers" do
+        expect(Character.check_name("12345")).to eq "validation.name_cant_be_numeric"
+      end
+      
       it "should fail if name contains an invalid char" do
         expect(Character.check_name("A_BC")).to eq "validation.name_contains_invalid_chars"
         expect(Character.check_name("A BC")).to eq "validation.name_contains_invalid_chars"
         expect(Character.check_name("A.BC")).to eq "validation.name_contains_invalid_chars"
         expect(Character.check_name("B@ABC")).to eq "validation.name_contains_invalid_chars"
+        expect(Character.check_name("#C123")).to eq "validation.name_contains_invalid_chars"
+      end
+      
+      
+      it "should fail if is too long" do
+        expect(Character.check_name("Alphabetagammadeltaepsilonalphabetagammadeltaepsilon")).to eq "validation.name_too_long"
       end
       
       it "should disallow a restricted name" do
         allow(Character).to receive(:found?).with("Barney") { false }
         expect(Character.check_name("Barney")).to eq "validation.name_is_restricted"
       end
+      
+      it "should allow valid names" do
+        expect(Character.check_name("O'Dell")).to eq nil
+        expect(Character.check_name("Smith-Jones")).to eq nil
+        expect(Character.check_name("Alphabetagammadeltaepsilon")).to eq nil
+        expect(Character.check_name("R2-D2")).to eq nil
+      end
+      
+      
     end
     
     describe :check_password do

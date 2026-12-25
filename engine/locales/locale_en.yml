@@ -59,6 +59,7 @@ en:
         password_cant_have_equals: "Passwords cannot contain the = character."
         char_name_taken: "That name is already taken."
         name_too_short: "Names must be at least 2 characters long."
+        name_too_long: "Names cannot be longer than 30 characters."
         name_must_be_capitalized: "Names must be capitalized."
         name_is_restricted: "That name is not allowed."
         name_contains_invalid_chars: "Special characters are not allowed in names, except for ' and -."
