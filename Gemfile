@@ -9,7 +9,7 @@ gem 'logger', "~>1.7.0"
 gem "activesupport", "~>8.1.4"
 
 # Ansi codes
-gem 'ansi', '~> 1.5'
+gem 'ansi', '~> 1.6'
 
 # Database Layer
 gem 'ohm', '~> 3.1.1'
