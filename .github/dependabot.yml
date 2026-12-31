@@ -13,6 +13,7 @@ updates:
       semver-major-days: 30
       semver-minor-days: 7
       semver-patch-days: 3
-    directory: "/ui"
+    directory: "/"
+    target_branch: "dev"
     schedule:
       interval: "monthly"
