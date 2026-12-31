@@ -45,7 +45,7 @@ gem 'redcarpet', '~> 3.6.1'
 gem 'htmlentities', '~>4.3.4'
 
 # Backups
-gem 'aws-sdk-s3', '~> 1.208'
+gem 'aws-sdk-s3', '~> 1.250'
 gem 'rubyzip',  '~> 3.4.0'
 gem 'rexml', '~> 3.4.2'
 
