@@ -3,7 +3,7 @@ source 'http://rubygems.org'
 gem 'rake', '~> 12.3'
 gem 'rspec', '~> 3.12'
 gem 'json', '~> 2.19.9'
-gem 'logger', "~>1.6.4"
+gem 'logger', "~>1.7.0"
 
 # Misc formatting utils, mattr_accessor, date utils, etc.
 gem "activesupport", "~>8.0.5.2"

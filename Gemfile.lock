@@ -72,7 +72,7 @@ GEM
       concurrent-ruby (~> 1.0)
     jmespath (1.7.0)
     json (2.19.9)
-    logger (1.6.6)
+    logger (1.7.0)
     minitest (5.27.0)
     mustermann (3.1.1)
     nest (3.2.0)
@@ -164,7 +164,7 @@ DEPENDENCIES
   htmlentities (~> 4.3.4)
   i18n (~> 1.14)
   json (~> 2.19.9)
-  logger (~> 1.6.4)
+  logger (~> 1.7.0)
   ohm (~> 3.1.1)
   rack (~> 3.2.9)
   rackup (~> 2.3.1)
@@ -220,7 +220,7 @@ CHECKSUMS
   i18n (1.15.2) sha256=00f9eb62412fe593b2a65a97daa75300d37abb8f7202ec748e94b6d46a9dd1b5
   jmespath (1.7.0) sha256=bc157b11bf3fd676b1156d64370f62c65d9d5a9b5dd827360957f42321d76ca7
   json (2.19.9) sha256=9b9025b7cdddafa38d316eca0b2358488e42d417045c1b90d216a9fefe46b79a
-  logger (1.6.6) sha256=dd618d24e637715472732e7eed02e33cfbdf56deaad225edd0f1f89d38024017
+  logger (1.7.0) sha256=196edec7cc44b66cfb40f9755ce11b392f21f7967696af15d274dde7edff0203
   minitest (5.27.0) sha256=2d3b17f8a36fe7801c1adcffdbc38233b938eb0b4966e97a6739055a45fa77d5
   mustermann (3.1.1) sha256=4c6170c7234d5499c345562ba7c7dfe73e1754286dcc1abb053064d66a127198
   nest (3.2.0) sha256=3247943cc53c54dc11863551a93702788729d18897247995e73bd93254dffa43
