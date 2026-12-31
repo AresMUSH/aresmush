@@ -14,6 +14,6 @@ updates:
       semver-minor-days: 7
       semver-patch-days: 3
     directory: "/"
-    target_branch: "dev"
+    target-branch: "dev"
     schedule:
       interval: "monthly"
