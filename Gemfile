@@ -2,11 +2,11 @@ source 'http://rubygems.org'
 
 gem 'rake', '~> 12.3'
 gem 'rspec', '~> 3.12'
-gem 'json', '~> 2.19.9'
-gem 'logger', "~>1.6.4"
+gem 'json', '~> 3.3.2'
+gem 'logger', "~>1.7.0"
 
 # Misc formatting utils, mattr_accessor, date utils, etc.
-gem "activesupport", "~>8.0.5.2"
+gem "activesupport", "~>8.1.4"
 
 # Ansi codes
 gem 'ansi', '~> 1.5'
@@ -42,7 +42,7 @@ gem 'dentaku', '~>3.1'
 
 # Markdown parsing
 gem 'redcarpet', '~> 3.6.1'
-gem 'htmlentities', '~>4.3.4'
+gem 'htmlentities', '~>4.4.2'
 
 # Backups
 gem 'aws-sdk-s3', '~> 1.250'
