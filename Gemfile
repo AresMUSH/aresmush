@@ -42,7 +42,7 @@ gem 'dentaku', '~>3.1'
 
 # Markdown parsing
 gem 'redcarpet', '~> 3.6.1'
-gem 'htmlentities', '~>4.3.4'
+gem 'htmlentities', '~>4.4.2'
 
 # Backups
 gem 'aws-sdk-s3', '~> 1.250'
