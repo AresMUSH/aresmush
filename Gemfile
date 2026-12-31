@@ -46,7 +46,7 @@ gem 'htmlentities', '~>4.4.2'
 
 # Backups
 gem 'aws-sdk-s3', '~> 1.250'
-gem 'rubyzip',  '~> 3.4.0'
+gem 'rubyzip',  '~> 3.9.0'
 gem 'rexml', '~> 3.5.3'
 
 # Web diff parser
