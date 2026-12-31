@@ -1,6 +1,6 @@
 source 'http://rubygems.org'
 
-gem 'rake', '~> 12.3'
+gem 'rake', '~> 13.4'
 gem 'rspec', '~> 3.12'
 gem 'json', '~> 3.3.2'
 gem 'logger', "~>1.7.0"

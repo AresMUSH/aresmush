@@ -92,7 +92,7 @@ GEM
       rack (>= 3.0.0)
     rackup (2.3.1)
       rack (>= 3)
-    rake (12.3.3)
+    rake (13.4.2)
     redcarpet (3.6.1)
     redic (1.5.3)
       hiredis
@@ -168,7 +168,7 @@ DEPENDENCIES
   ohm (~> 3.1.1)
   rack (~> 3.2.9)
   rackup (~> 2.3.1)
-  rake (~> 12.3)
+  rake (~> 13.4)
   redcarpet (~> 3.6.1)
   rexml (~> 3.5.3)
   rspec (~> 3.12)
@@ -229,7 +229,7 @@ CHECKSUMS
   rack-protection (4.2.2) sha256=0e75764dae462c4041544452ce568bb1f1ced556b791cd32ac479d0781065a99
   rack-session (2.1.2) sha256=595434f8c0c3473ae7d7ac56ecda6cc6dfd9d37c0b2b5255330aa1576967ffe8
   rackup (2.3.1) sha256=6c79c26753778e90983761d677a48937ee3192b3ffef6bc963c0950f94688868
-  rake (12.3.3) sha256=f7694adb4fe638da35452300cee6c545e9c377a0e3190018ac04d590b3c26ab3
+  rake (13.4.2) sha256=cb825b2bd5f1f8e91ca37bddb4b9aaf345551b4731da62949be002fa89283701
   redcarpet (3.6.1) sha256=d444910e6aa55480c6bcdc0cdb057626e8a32c054c29e793fa642ba2f155f445
   redic (1.5.3) sha256=d1b8c30d9d96a373c41851c2a2d4d89516f7889a6990f868b8b9860e35d7a2b1
   rexml (3.5.3) sha256=ba00c7031849b0b8a9f5d950da713c806fef2aee7e74e8f44f1320d9b261d510
