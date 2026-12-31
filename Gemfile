@@ -38,7 +38,7 @@ gem 'i18n', '~>  1.14'
 gem 'timezone', '~> 1.3.32'
 
 # library for parsing expressions in math command
-gem 'dentaku', '~>3.1'
+gem 'dentaku', '~>4.2'
 
 # Markdown parsing
 gem 'redcarpet', '~> 3.6.1'
